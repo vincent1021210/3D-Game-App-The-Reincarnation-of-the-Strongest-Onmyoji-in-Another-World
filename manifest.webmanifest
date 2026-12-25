@@ -1,0 +1,26 @@
+{
+  "name": "最強陰陽師的異世界轉生記",
+  "short_name": "最強陰陽師",
+  "description": "3D 第一人稱陰陽術訓練場：58 種咒術、梵文真言、式神與妖怪召喚、五芒星結界、咒返逆祝詞，手機與電腦都能玩，可安裝到主畫面離線遊玩。",
+  "lang": "zh-Hant",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#141a2e",
+  "theme_color": "#141a2e",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
