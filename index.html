@@ -21,15 +21,18 @@
 <title>最強陰陽師的異世界轉生記</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;overflow:hidden;background:#10162a;color:#f3ead8;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;user-select:none;-webkit-user-select:none}
-button{font-family:inherit;cursor:pointer}
+html,body{margin:0;height:100%;overflow:hidden;background:#10162a;color:#f3ead8;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 #game{position:fixed;inset:0}
 #game canvas{display:block;touch-action:none}
 #vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(5,8,20,.55) 100%);z-index:3}
 #flash{position:fixed;inset:0;background:#fffbe8;opacity:0;pointer-events:none;z-index:4;transition:opacity .5s}
 #hurt{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;background:radial-gradient(ellipse at center,transparent 45%,rgba(180,20,20,.55) 100%);transition:opacity .15s}
 /* ---------- HUD ---------- */
-#hud{position:fixed;inset:0;pointer-events:none;z-index:10}
+/* 多點觸控：HUD 容器不攔截觸控（縫隙可拖視角），只有按鈕/搖桿本身接收；
+   touch-action:none 讓瀏覽器不把同時按住的手指當捲動/縮放手勢吃掉 */
+#hud{position:fixed;inset:0;pointer-events:none;z-index:10;touch-action:none}
+#hud button{pointer-events:auto;touch-action:none}
 .panel{background:rgba(13,17,34,.72);border:1px solid rgba(212,175,105,.45);border-radius:10px;backdrop-filter:blur(4px)}
 #stats{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:12px;padding:9px 12px;min-width:196px}
 .barRow{display:flex;align-items:center;gap:8px;margin:3px 0;font-size:13px;letter-spacing:.08em}
@@ -44,9 +47,9 @@ button{font-family:inherit;cursor:pointer}
 #waveBox{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);padding:7px 18px;text-align:center}
 #waveBox .w{font-size:17px;letter-spacing:.25em;color:#ffe9b0}
 #waveBox .s{font-size:12px;color:#cfc4a8;letter-spacing:.1em}
-#topBtns{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:8px;pointer-events:auto}
+#topBtns{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;display:flex;gap:8px;pointer-events:none}
 .hbtn{min-width:48px;height:48px;padding:0 13px;border-radius:10px;border:1px solid rgba(212,175,105,.55);background:rgba(13,17,34,.78);color:#ffe9b0;font-size:15px;letter-spacing:.12em}
-.hbtn:active{background:rgba(120,40,30,.85)}
+.hbtn:active,.hbtn.is-pressed{background:rgba(120,40,30,.85)}
 #cross{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);opacity:.9}
 #cross:before,#cross:after{content:"";position:absolute;background:#ffe9b0;box-shadow:0 0 5px rgba(0,0,0,.8)}
 #cross:before{left:50%;top:0;width:2px;height:100%;transform:translateX(-50%)}
@@ -62,24 +65,25 @@ button{font-family:inherit;cursor:pointer}
 #subtitle .pron{font-size:clamp(12px,2vw,15px);color:#d9e6ff;text-shadow:0 2px 8px #000;margin-top:2px;letter-spacing:.04em}
 #toast{position:absolute;left:50%;top:19%;transform:translateX(-50%);padding:8px 22px;font-size:16px;letter-spacing:.2em;color:#ffe9b0;opacity:0;transition:opacity .3s;white-space:nowrap}
 /* quick bar + current */
-#bottomBar{position:absolute;left:50%;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:auto}
-#currentSpell{padding:5px 16px;font-size:14.5px;letter-spacing:.14em;color:#ffe9b0;white-space:nowrap}
+#bottomBar{position:absolute;left:50%;bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#currentSpell{padding:5px 16px;font-size:14.5px;letter-spacing:.14em;color:#ffe9b0;white-space:nowrap;pointer-events:none}
 #currentSpell small{color:#b9c8e8;letter-spacing:.05em}
-#quickBar{display:flex;gap:6px}
+#quickBar{display:flex;gap:6px;pointer-events:none}
 .qslot{width:56px;height:56px;border-radius:10px;border:1px solid rgba(212,175,105,.45);background:rgba(13,17,34,.78);color:#f3ead8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:2px;position:relative}
 .qslot .k{position:absolute;top:2px;left:5px;font-size:10px;color:#9fb4d8}
 .qslot .n{font-size:13px;line-height:1.15;text-align:center;letter-spacing:.03em}
 .qslot.sel{border-color:#ffb59d;background:rgba(120,40,30,.8);box-shadow:0 0 14px rgba(216,64,47,.45)}
+.qslot.is-pressed{border-color:#ffb59d;background:rgba(160,55,38,.9)}
 .qslot.cd{opacity:.45}
 /* touch controls */
 #joy{position:absolute;left:22px;bottom:calc(96px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:124px;height:124px;border-radius:50%;border:1.5px solid rgba(212,175,105,.5);background:rgba(13,17,34,.4);pointer-events:auto;display:none;touch-action:none}
 #joyKnob{position:absolute;left:50%;top:50%;width:52px;height:52px;border-radius:50%;background:rgba(243,234,216,.28);border:1.5px solid rgba(255,233,176,.8);transform:translate(-50%,-50%)}
-#touchBtns{position:absolute;right:18px;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:auto}
+#touchBtns{position:absolute;right:18px;bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:none;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
 #castBtn{width:92px;height:92px;border-radius:50%;border:2px solid #ffb59d;background:radial-gradient(circle at 35% 30%,rgba(216,64,47,.9),rgba(110,26,18,.92));color:#fff7e0;font-size:21px;letter-spacing:.3em;text-indent:.3em;box-shadow:0 0 22px rgba(216,64,47,.5)}
-#castBtn:active{transform:scale(.94)}
-.smallRow{display:flex;gap:10px}
+#castBtn:active,#castBtn.is-pressed{transform:scale(.94)}
+.smallRow{display:flex;gap:10px;pointer-events:none}
 .tbtn{width:58px;height:58px;border-radius:50%;border:1.5px solid rgba(212,175,105,.65);background:rgba(13,17,34,.72);color:#ffe9b0;font-size:14px}
-.tbtn:active{background:rgba(120,40,30,.85)}
+.tbtn:active,.tbtn.is-pressed{background:rgba(120,40,30,.85)}
 @media (pointer:coarse){#joy{display:block}#touchBtns{display:flex}}
 /* ---------- overlays ---------- */
 .overlay{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(7,10,22,.55);padding:14px}
@@ -103,7 +107,7 @@ button{font-family:inherit;cursor:pointer}
 #catTabs{display:flex;gap:6px;flex-wrap:wrap;margin:13px 0 10px}
 .catTab{height:40px;padding:0 15px;border-radius:20px;border:1px solid rgba(212,175,105,.45);background:rgba(255,255,255,.04);color:#e8d9b8;font-size:14px;letter-spacing:.1em}
 .catTab.sel{background:rgba(140,35,23,.9);color:#fff7e0;border-color:#ffb59d}
-#spellGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:9px;overflow-y:auto;max-height:52vh;padding-right:4px}
+#spellGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:9px;overflow-y:auto;max-height:52vh;padding-right:4px;touch-action:pan-y}
 .spellCard{text-align:left;border:1px solid rgba(212,175,105,.35);background:rgba(255,255,255,.045);border-radius:11px;padding:10px 12px;color:#f3ead8;min-height:92px;display:flex;flex-direction:column;gap:3px}
 .spellCard.sel{border-color:#ffb59d;background:rgba(140,35,23,.55);box-shadow:0 0 14px rgba(216,64,47,.35)}
 .spellCard .nm{font-size:16.5px;letter-spacing:.08em;color:#fff3d6}
@@ -341,7 +345,7 @@ var renderer,scene,camera,clock,handGroup,handPaper,moonLight;
 var started=false,paused=false,menuOpen=false,dead=false,soundOn=true;
 var player={pos:new THREE.Vector3(0,0,20),vel:new THREE.Vector3(),yaw:0,pitch:0,hp:100,maxHp:100,en:100,maxEn:100,paper:30,maxPaper:60,
   onGround:true,shield:0,invisUntil:0,boostUntil:0,rebirthArmed:false,cursedUntil:0,curseTick:0,divineUntil:0};
-var keys={},joyVec={x:0,y:0},lookDrag=null,pointerLocked=false;
+var keys={},joyVec={x:0,y:0},lookDrag=null,joyId=null,pointerLocked=false;
 var enemies=[],projectiles=[],zones=[],summons=[],pickups=[],fxList=[],particleBursts=[],colliders=[],markers=[];
 var wave=0,kills=0,spawnQueue=0,spawnTimer=0,waveState="idle",waveTimer=0,elapsed=0,shake=0,castAnim=0,handBob=0;
 var currentSpell=SPELL_BY_ID.onibi,quickSlots=["onibi","barrier","yuki","hyoubakufu","naih","heal","norito","shintenka"],assignTarget=0;
@@ -1179,15 +1183,25 @@ function selectSpell(spell,quiet){
   if(!quiet)showToast(spell.name);
 }
 function renderQuickBar(){
-  var bar=$("quickBar");bar.innerHTML="";
+  /* 重用既有按鈕元素、只更新狀態：若每幀重建，按住快捷列的手指（pointer capture）
+     會跟著被移除的元素一起消失，多點觸控就斷掉 */
+  var bar=$("quickBar");
+  while(bar.children.length>quickSlots.length)bar.removeChild(bar.lastChild);
   quickSlots.forEach(function(id,i){
-    var s=SPELL_BY_ID[id],btn=document.createElement("button");
-    btn.type="button";btn.className="qslot"+(currentSpell.id===id?" sel":"")+
-      ((cooldowns[id]||0)>elapsed?" cd":"");
+    var s=SPELL_BY_ID[id],btn=bar.children[i];
+    if(!btn){
+      btn=document.createElement("button");btn.type="button";
+      btn._slot=i;
+      bindPress(btn,function(){selectSpell(SPELL_BY_ID[quickSlots[btn._slot]]);});
+      bar.appendChild(btn);
+    }
+    btn._slot=i;
+    var pressed=btn.classList.contains("is-pressed");
+    btn.className="qslot"+(currentSpell.id===id?" sel":"")+
+      ((cooldowns[id]||0)>elapsed?" cd":"")+(pressed?" is-pressed":"");
     btn.title=s.name+"（"+(i+1)+"）";
-    btn.innerHTML="<span class='k'>"+(i+1)+"</span><span class='n'>"+s.name.replace(/之術$|・/g,"")+"</span>";
-    btn.addEventListener("click",function(){selectSpell(s);});
-    bar.appendChild(btn);
+    var html="<span class='k'>"+(i+1)+"</span><span class='n'>"+s.name.replace(/之術$|・/g,"")+"</span>";
+    if(btn._html!==html){btn.innerHTML=html;btn._html=html;}
   });
 }
 function spawnProjectile(spell,aim,opts){
@@ -2092,6 +2106,40 @@ document.addEventListener("mousemove",function(e){
   player.yaw-=e.movementX*0.0023;
   player.pitch=clamp(player.pitch-e.movementY*0.0023,-1.35,1.35);
 });
+/* 多點觸控按鈕：觸控/筆在 pointerdown 立即觸發（不等 click——另一根手指按住
+   搖桿或拖視角時，click 常被瀏覽器吃掉或延遲）；滑鼠維持原本 click 行為，
+   電腦版不變。每個按鈕以 pointerId 分別追蹤按住的手指，互不干擾。 */
+function bindPress(el,fn){
+  var active={},lastTouchAt=0;
+  function release(e){
+    if(e.pointerId!==undefined)delete active[e.pointerId];
+    if(!Object.keys(active).length)el.classList.remove("is-pressed");
+  }
+  el.addEventListener("pointerdown",function(e){
+    if(e.pointerType==="mouse")return;
+    e.preventDefault();
+    lastTouchAt=Date.now();
+    active[e.pointerId]=true;
+    el.classList.add("is-pressed");
+    try{el.setPointerCapture(e.pointerId);}catch(err){}
+    fn(e);
+  });
+  el.addEventListener("pointerup",release);
+  el.addEventListener("pointercancel",release);
+  el.addEventListener("lostpointercapture",release);
+  el.addEventListener("click",function(e){
+    if(e.detail===0){fn(e);return;} /* 鍵盤 Enter/空白鍵 */
+    if(e.pointerType&&e.pointerType!=="mouse")return; /* 觸控已在 pointerdown 觸發 */
+    if(!e.pointerType&&Date.now()-lastTouchAt<800)return; /* 舊瀏覽器 click 無 pointerType */
+    fn(e);
+  });
+  el.addEventListener("contextmenu",function(e){e.preventDefault();});
+}
+function resetTouchState(){
+  lookDrag=null;joyId=null;joyVec.x=0;joyVec.y=0;
+  var knob=$("joyKnob");if(knob)knob.style.transform="translate(-50%,-50%)";
+  document.querySelectorAll("#hud .is-pressed").forEach(function(b){b.classList.remove("is-pressed");});
+}
 function bindCanvasInput(){
   var el=renderer.domElement;
   el.addEventListener("pointerdown",function(e){
@@ -2102,7 +2150,12 @@ function bindCanvasInput(){
         try{el.requestPointerLock();}catch(err){}
       }else if(e.button===0)castSpell(currentSpell);
     }else{
+      /* 視角拖曳只認第一根落在畫面上的手指；之後的手指去按按鈕/搖桿，
+         不覆寫 lookDrag，放開時也不會誤取消還在拖的那根 */
+      if(lookDrag)return;
+      e.preventDefault();
       lookDrag={id:e.pointerId,x:e.clientX,y:e.clientY};
+      try{el.setPointerCapture(e.pointerId);}catch(err){}
     }
   });
   el.addEventListener("pointermove",function(e){
@@ -2115,9 +2168,10 @@ function bindCanvasInput(){
   function endDrag(e){if(lookDrag&&e.pointerId===lookDrag.id)lookDrag=null;}
   el.addEventListener("pointerup",endDrag);
   el.addEventListener("pointercancel",endDrag);
+  el.addEventListener("lostpointercapture",endDrag);
   el.addEventListener("contextmenu",function(e){e.preventDefault();});
-  /* 虛擬搖桿 */
-  var joy=$("joy"),knob=$("joyKnob"),joyId=null;
+  /* 虛擬搖桿：同樣只認第一根手指，第二指不覆寫 */
+  var joy=$("joy"),knob=$("joyKnob");
   function joyMove(e){
     var r=joy.getBoundingClientRect();
     var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
@@ -2127,18 +2181,31 @@ function bindCanvasInput(){
     knob.style.transform="translate(calc(-50% + "+dx+"px),calc(-50% + "+dy+"px))";
   }
   joy.addEventListener("pointerdown",function(e){
-    joyId=e.pointerId;joy.setPointerCapture(e.pointerId);joyMove(e);e.preventDefault();});
+    if(joyId!==null)return;
+    e.preventDefault();
+    joyId=e.pointerId;
+    try{joy.setPointerCapture(e.pointerId);}catch(err){}
+    joyMove(e);});
   joy.addEventListener("pointermove",function(e){if(e.pointerId===joyId)joyMove(e);});
   function joyEnd(e){
     if(e.pointerId!==joyId)return;joyId=null;joyVec.x=0;joyVec.y=0;
     knob.style.transform="translate(-50%,-50%)";}
   joy.addEventListener("pointerup",joyEnd);
   joy.addEventListener("pointercancel",joyEnd);
+  joy.addEventListener("lostpointercapture",joyEnd);
+  joy.addEventListener("contextmenu",function(e){e.preventDefault();});
+  /* 遊戲中擋掉瀏覽器捲動/縮放手勢（術式選單開啟時放行，讓清單可捲） */
+  document.addEventListener("touchmove",function(e){
+    if(started&&!menuOpen)e.preventDefault();
+  },{passive:false});
+  document.addEventListener("gesturestart",function(e){e.preventDefault();});
+  window.addEventListener("blur",resetTouchState);
+  document.addEventListener("visibilitychange",function(){if(document.hidden)resetTouchState();});
 }
 function bindUi(){
   $("startBtn").addEventListener("click",startGame);
   $("installBtn").addEventListener("click",onInstallClick);
-  $("menuBtn").addEventListener("click",openMenu);
+  bindPress($("menuBtn"),function(){openMenu();});
   $("menuClose").addEventListener("click",closeMenu);
   $("search").addEventListener("input",renderMenu);
   $("castNowBtn").addEventListener("click",function(){closeMenu();castSpell(currentSpell);});
@@ -2148,21 +2215,21 @@ function bindUi(){
     assignTarget=(assignTarget+1)%quickSlots.length;
     renderQuickBar();renderMenu();
   });
-  $("pauseBtn").addEventListener("click",function(){setPaused(true);});
+  bindPress($("pauseBtn"),function(){setPaused(true);});
   $("resumeBtn").addEventListener("click",function(){setPaused(false);});
   $("pauseMenuBtn").addEventListener("click",function(){setPaused(false);openMenu();});
   $("restartBtn").addEventListener("click",function(){setPaused(false);resetGame();});
   $("reviveBtn").addEventListener("click",function(){resetGame();});
-  $("soundBtn").addEventListener("click",function(){
+  bindPress($("soundBtn"),function(){
     soundOn=!soundOn;
     $("soundBtn").textContent=soundOn?"聲音：開":"聲音：關";
     if(!soundOn){if("speechSynthesis" in window)speechSynthesis.cancel();
       if(chantAudio){try{chantAudio.pause();}catch(e){}chantAudio=null;}}
     if(soundOn)initAudio();
   });
-  $("castBtn").addEventListener("click",function(){initAudio();castSpell(currentSpell);});
-  $("jumpBtn").addEventListener("click",jump);
-  $("nextBtn").addEventListener("click",function(){cycleSpell(1);});
+  bindPress($("castBtn"),function(){initAudio();castSpell(currentSpell);});
+  bindPress($("jumpBtn"),function(){jump();});
+  bindPress($("nextBtn"),function(){cycleSpell(1);});
 }
 /* PWA 安裝：按鈕固定顯示，依狀態切換行為 */
 var deferredInstall=null;
