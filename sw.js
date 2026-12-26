@@ -5,7 +5,7 @@
      只有離線時才退回快取的 index.html，讓已安裝的遊戲能離線開啟（單人可玩）。
    - 同源靜態檔案（圖示、manifest）stale-while-revalidate。
    - 跨源請求完全不攔截、不快取。 */
-var CACHE_NAME = "onmyoji-v8";
+var CACHE_NAME = "onmyoji-v9";
 var PRECACHE = ["index.html", "manifest.webmanifest", "icons/icon.svg"];
 
 self.addEventListener("install", function (event) {

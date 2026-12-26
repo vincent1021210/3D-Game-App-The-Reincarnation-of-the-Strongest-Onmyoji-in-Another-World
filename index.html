@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#141a2e">
-<meta name="description" content="最強陰陽師的異世界轉生記 — 3D 第一人稱陰陽術訓練場。「鬼火」符紙蓄力藍色火焰、「封印」五行陣法開位相之門沉沒怪物、「結界」八張符紙張開青藍立方體結界跟隨護身。">
+<meta name="description" content="最強陰陽師的異世界轉生記 — 3D 第一人稱陰陽術訓練場。「鬼火」符紙蓄力藍色火焰、「封印」五行陣法開位相之門沉沒怪物、「結界」八張符紙張開青藍立方體結界跟隨護身，開關式、開啟期間每秒消耗呪力。">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -76,6 +76,7 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 .qslot.sel{border-color:#ffb59d;background:rgba(120,40,30,.8);box-shadow:0 0 14px rgba(216,64,47,.45)}
 .qslot.is-pressed{border-color:#ffb59d;background:rgba(160,55,38,.9)}
 .qslot.cd{opacity:.45}
+.qslot.on{border-color:rgba(80,240,230,.95);color:#d8fffc;box-shadow:0 0 14px rgba(39,232,224,.6)}
 #chargeBar{position:relative;width:min(240px,70vw);height:18px;border-radius:9px;overflow:hidden;padding:0}
 #chargeFill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#1c4fd8,#4fa8ff,#bfe8ff);transition:width .05s linear}
 #chargeBar.full #chargeFill{background:linear-gradient(90deg,#4fa8ff,#bfe8ff,#ffffff)}
@@ -209,10 +210,10 @@ button:disabled{opacity:.45;cursor:default}
     <h1>最強陰陽師的異世界轉生記</h1>
     <div class="sub">訓 練 場 ・ 重 新 修 行</div>
     <p>你是星河・蘭普洛格。魔力為零，呪力卻深不見底。<br>
-    技能已全部清除，之後一招一招重做。第一招「鬼火」：丟出符紙，藍色火焰自符紙拉出凝聚，按住蓄力最多 5 秒、放開施放。第二招「封印」：符紙飄在面前鎖定最近的敵人（正前方優先），五行陣法在怪物身體中央水平展開，位相之門橫躺腳下大開，怪物慢慢沉入異空間——配合梵文真言念完，封印完成。第三招「結界」：八張符紙飛到立方體的八個角，青藍結界展開罩住自己並跟隨移動，怪物進不來、攻擊被擋下，持續 8 秒。</p>
+    技能已全部清除，之後一招一招重做。第一招「鬼火」：丟出符紙，藍色火焰自符紙拉出凝聚，按住蓄力最多 5 秒、放開施放。第二招「封印」：符紙飄在面前鎖定最近的敵人（正前方優先），五行陣法在怪物身體中央水平展開，位相之門橫躺腳下大開，怪物慢慢沉入異空間——配合梵文真言念完，封印完成。第三招「結界」：八張符紙飛到立方體的八個角，青藍結界展開罩住自己並跟隨移動，怪物進不來、攻擊被擋下。結界是開關式：再按一次施術鈕關閉，開啟期間每秒消耗 4 點呪力，呪力耗盡自動關閉。</p>
     <div class="ctrlGrid">
       <span><b>WASD</b> 移動・<b>滑鼠</b> 視角（點擊畫面鎖定）</span>
-      <span><b>左鍵 / F</b> 施術（鬼火按住蓄力・放開施放；封印、結界按一下施放）</span>
+      <span><b>左鍵 / F</b> 施術（鬼火按住蓄力・放開施放；封印按一下施放；結界按一下開、再按一下關）</span>
       <span><b>Q / E</b> 切換術式・<b>1–8</b> 快捷（1 鬼火・2 封印・3 結界）</span>
       <span><b>B / Tab</b> 術式全書</span>
       <span><b>Shift</b> 疾跑・<b>空白鍵</b> 跳躍・<b>P</b> 暫停</span>
@@ -4972,11 +4973,11 @@ SP(["seal","封印之術","封印","位相","Om Ekam Sapta Viṃśatiḥ Aṣṭ
   "ओम् एकम् सप्त विंशतिः अष्टादश एकम्ट नव द्वे सकल स्वाह",
   "Om Ekam Sapta Viṃśatiḥ Aṣṭādaśa Ekamṭa Nava Dve Sakala Svāha",
   "非五行・位相封印","按一下施放・鎖定最近敵人（正前方優先）"]),
-SP(["barrier","結界之術","結界","結界","Kekkai no jutsu — Kyūkyū nyo ritsuryō","cubeBarrier",0x27e8e0,24,12,8,0,
-  "八張人形符紙飛到立方體的八個角，符紙之間以發光邊線連成青藍立方體結界，罩住自己並跟隨移動（走、跑、跳都跟著）。結界期間怪物進不來，攻擊打在結界面上被擋下、自己不受傷。持續 8 秒，結束時八張符紙燃燒消散；冷卻 12 秒。",
+SP(["barrier","結界之術","結界","結界","Kekkai no jutsu — Kyūkyū nyo ritsuryō","cubeBarrier",0x27e8e0,4,0,8,0,
+  "八張人形符紙飛到立方體的八個角，符紙之間以發光邊線連成青藍立方體結界，罩住自己並跟隨移動（走、跑、跳都跟著）。結界期間怪物進不來，攻擊打在結界面上被擋下、自己不受傷。開關式：按施術鈕開啟、再按一次關閉，沒有固定持續時間；開啟期間每秒消耗 4 點呪力（期間呪力不回復），呪力耗盡結界自動關閉。開啟需 8 張符紙，關閉時八張符紙燃燒消散。",
   "《結界之術――急急如律令》",
   "Kekkai no jutsu — Kyūkyū nyo ritsuryō",
-  "非五行・結界術","按一下施放・立方體結界跟隨護身 8 秒"])
+  "非五行・結界術","按一下開・再按一下關・每秒耗呪力 4"])
 ];
 var SPELL_BY_ID={};SPELLS.forEach(function(s){SPELL_BY_ID[s.id]=s;});
 var CATS=["全部"].concat(SPELLS.map(function(s){return s.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
@@ -5458,7 +5459,7 @@ function selectSpell(spell,quiet){
   var sm=document.createElement("small");
   if(currentSpell){
     b.textContent=currentSpell.name;
-    sm.textContent=" "+currentSpell.phaseLabel+"・呪力"+currentSpell.cost+(currentSpell.fx==="onibiCharge"?"起":"")+"・符"+currentSpell.paper+"（"+currentSpell.hint+"）";
+    sm.textContent=" "+currentSpell.phaseLabel+"・"+(currentSpell.fx==="cubeBarrier"?"呪力每秒"+currentSpell.cost:"呪力"+currentSpell.cost+(currentSpell.fx==="onibiCharge"?"起":""))+"・符"+currentSpell.paper+"（"+currentSpell.hint+"）";
   }else{
     b.textContent="尚無技能";
     sm.textContent=" 之後一招一招加入";
@@ -5490,7 +5491,7 @@ function renderQuickBar(){
     btn._slot=i;
     var pressed=btn.classList.contains("is-pressed");
     btn.className="qslot"+(s&&currentSpell&&currentSpell.id===id?" sel":"")+
-      (s?"":" empty")+((s&&(cooldowns[id]||0)>elapsed)?" cd":"")+(pressed?" is-pressed":"");
+      (s?"":" empty")+((s&&(cooldowns[id]||0)>elapsed)?" cd":"")+((s&&s.fx==="cubeBarrier"&&barrier)?" on":"")+(pressed?" is-pressed":"");
     btn.title=s?s.name+"（"+(i+1)+"）":"空（"+(i+1)+"）";
     var html="<span class='k'>"+(i+1)+"</span><span class='n'>"+
       (s?s.name.replace(/之術$|・/g,""):"空")+"</span>";
@@ -6282,10 +6283,12 @@ function updateSeal(dt){
    符紙之間以青藍發光邊線連成立方體，六面是半透明能量膜、光紋流動。
    整個形體跟隨使用者：走、跑、跳都跟著，轉向時緩緩跟上朝向。
    結界期間怪物進不來、攻擊打在面上被擋下（青藍漣漪＋綠白閃光），
-   玩家不受傷。持續 8 秒，結束時八張符紙燃燒消散；冷卻 12 秒。
+   玩家不受傷。開關式：按施術鈕開、再按一次關，無固定持續時間、無冷卻
+   （只留 0.6 秒防連點）；開啟期間每秒消耗 BARRIER_DRAIN 呪力且呪力不回復，
+   呪力耗盡自動關閉。關閉時八張符紙燃燒消散。
    第一人稱下能量膜很淡，不擋視線，邊線與角上符紙看得到。 */
-var barrier=null,barrierTex=null,barrierRippleAt=-9;
-var BARRIER_HALF=1.25,BARRIER_DUR=8,BARRIER_DEPLOY=0.7;
+var barrier=null,barrierTex=null,barrierRippleAt=-9,barrierToggleAt=-9;
+var BARRIER_HALF=1.25,BARRIER_DEPLOY=0.7,BARRIER_DRAIN=4; /* 每秒消耗呪力 */
 /* 能量膜貼圖：青藍底暈＋流動光紋＋渦旋弧線（動畫裡結界面的流光） */
 function makeBarrierTexture(){
   var c=document.createElement("canvas");c.width=c.height=256;var x=c.getContext("2d");
@@ -6321,19 +6324,29 @@ function barrierCorners(){
     out.push(new THREE.Vector3(sx*h,sy*h,sz*h));});});});
   return out;
 }
-function startBarrierCast(){
-  if(!started||paused||menuOpen||dead||charging||sealCast)return false;
+/* 結界開關：按施術鈕開、再按一次關（快捷欄第 3 格選中時） */
+function toggleBarrier(){
+  if(!started||paused||menuOpen||dead)return false;
   var spell=currentSpell;
   if(!spell||spell.fx!=="cubeBarrier")return false;
-  if(barrier){showToast("結界維持中 — 剩餘 "+Math.max(0,barrier.dur-barrier.t).toFixed(1)+" 秒");return false;}
-  if((cooldowns[spell.id]||0)>elapsed){
-    showToast(spell.name+" 冷卻中（"+Math.ceil(cooldowns[spell.id]-elapsed)+" 秒）");return false;}
-  if(player.en<spell.cost){showToast("呪力不足");tone(220,0.3,0.03,"sine",160);return false;}
+  if(elapsed-barrierToggleAt<0.6)return false; /* 防連點 */
+  if(barrier){ /* 關閉：符紙燃燒消散，咒語與字幕一併收掉 */
+    barrierToggleAt=elapsed;
+    castAnim=1;handBob=0;
+    if(chantAudio&&!sealCast){try{chantAudio.pause();}catch(e){}chantAudio=null;}
+    if(!sealCast){clearTimeout(subtitleTimer);$("subtitle").style.opacity="0";}
+    removeBarrier(true);
+    showToast("結界關閉 — 符紙燃燒消散");
+    return true;
+  }
+  if(charging||sealCast)return false;
+  if(player.en<BARRIER_DRAIN){
+    showToast("呪力不足 — 結界每秒消耗 "+BARRIER_DRAIN+" 呪力");
+    tone(220,0.3,0.03,"sine",160);return false;}
   if(player.paper<spell.paper){showToast("符咒不足 — 結界需 8 張符紙");return false;}
   initAudio();
-  player.en=Math.max(0,player.en-spell.cost);
+  barrierToggleAt=elapsed;
   player.paper=Math.max(0,player.paper-spell.paper); /* 八角各一張 */
-  cooldowns[spell.id]=elapsed+spell.cd;
   castAnim=1;handBob=0;
   if(!barrierTex)barrierTex=makeBarrierTexture();
   var h=BARRIER_HALF,group=new THREE.Group();
@@ -6388,11 +6401,11 @@ function startBarrierCast(){
   group.add(light);
   barrier={spell:spell,group:group,shell:shell,inner:inner,faceMat:faceMat,innerMat:innerMat,
     innerTex:innerTex,edgeMat:edgeMat,edgeGlowMat:edgeGlowMat,talismans:talismans,light:light,
-    t:0,dur:BARRIER_DUR,yaw:player.yaw,flash:0,moteT:0,cues:{}};
+    t:0,yaw:player.yaw,flash:0,moteT:0,cues:{},lowWarned:false};
   showSubtitle(spell,5200);
   speakChant(spell); /* 定版少年聲結界錄音，安靜神秘小聲 */
   tone(1568,1.8,0.016,"sine");tone(2093,1.6,0.01,"sine"); /* 遠處鈴聲襯托 */
-  showToast("結界展開 — 八張符紙護身");
+  showToast("結界開啟 — 每秒消耗 "+BARRIER_DRAIN+" 呪力，再按一次關閉");
   updateHud();renderQuickBar();
   updateBarrier(0);
   return true;
@@ -6496,11 +6509,18 @@ function pushEnemyOutOfBarrier(e,dt){
 function updateBarrier(dt){
   if(!barrier)return;
   var b=barrier;b.t+=dt;
-  if(b.t>=b.dur){
-    showToast("結界消散 — 符紙燃盡");
+  /* 開啟期間每秒消耗呪力，耗盡自動關閉 */
+  player.en-=BARRIER_DRAIN*dt;
+  if(player.en<=0){
+    player.en=0;barrierToggleAt=elapsed;
+    showToast("呪力耗盡 — 結界自動關閉");
+    tone(660,1.1,0.025,"sine",440);
     removeBarrier(true);
     return;
   }
+  if(player.en<=BARRIER_DRAIN*3&&!b.lowWarned){b.lowWarned=true;
+    showToast("呪力將耗盡 — 結界即將關閉");tone(880,0.8,0.02,"sine",660);}
+  if(player.en>BARRIER_DRAIN*4)b.lowWarned=false;
   /* 跟隨使用者：位置直接跟上（走/跑/跳），朝向緩緩跟上轉向 */
   b.group.position.set(player.pos.x,player.pos.y+1.66,player.pos.z);
   var dyaw=player.yaw-b.yaw;
@@ -6510,18 +6530,17 @@ function updateBarrier(dt){
   b.group.rotation.y=b.yaw;
   b.flash=Math.max(0,b.flash-dt*3.2);
   var deploy=segP(b.t,0.4,0.85);
-  var fadeOut=1-segP(b.t,b.dur-0.45,b.dur);
   var pulse=0.9+Math.sin(elapsed*2.6)*0.1;
   /* 能量膜：很淡＋流動光紋，受擊時閃亮 */
   barrierTex.offset.x=(elapsed*0.03)%1;
   barrierTex.offset.y=(elapsed*0.017)%1;
   b.innerTex.offset.x=(-elapsed*0.022)%1;
   b.innerTex.offset.y=(elapsed*0.013)%1;
-  b.faceMat.opacity=(0.34*pulse+b.flash*0.35)*deploy*fadeOut;
-  b.innerMat.opacity=(0.22*pulse+b.flash*0.25)*deploy*fadeOut;
-  b.edgeMat.opacity=(0.85+b.flash*0.15)*deploy*fadeOut;
-  b.edgeGlowMat.opacity=(0.34+b.flash*0.3)*deploy*fadeOut;
-  b.light.intensity=(0.85+b.flash*1.6)*deploy*fadeOut;
+  b.faceMat.opacity=(0.34*pulse+b.flash*0.35)*deploy;
+  b.innerMat.opacity=(0.22*pulse+b.flash*0.25)*deploy;
+  b.edgeMat.opacity=(0.85+b.flash*0.15)*deploy;
+  b.edgeGlowMat.opacity=(0.34+b.flash*0.3)*deploy;
+  b.light.intensity=(0.85+b.flash*1.6)*deploy;
   if(b.t>=BARRIER_DEPLOY&&!b.cues.up){b.cues.up=true;
     tone(1047,1.6,0.018,"sine");tone(1568,1.8,0.013,"sine");
     noiseBurst(0.9,0.012,1800,"bandpass",700); /* 結界張開的輕鳴 */
@@ -6541,8 +6560,8 @@ function updateBarrier(dt){
     var ry=tl.outYaw*e;
     tl.mesh.rotation.set(Math.sin(elapsed*1.9+tl.phase)*0.07*e,ry,
       Math.sin(u*Math.PI)*0.9*(i%2?1:-1)+Math.sin(elapsed*2.3+tl.phase)*0.08*e);
-    tl.mesh.scale.setScalar((0.7+0.3*e)*fadeOut>0?(0.7+0.3*e):0.05);
-    tl.glow.material.opacity=(0.35+0.3*e+b.flash*0.3)*fadeOut;
+    tl.mesh.scale.setScalar(0.7+0.3*e);
+    tl.glow.material.opacity=0.35+0.3*e+b.flash*0.3;
   });
   /* 結界表面游走的青藍光塵 */
   b.moteT-=dt;
@@ -6555,17 +6574,17 @@ function updateBarrier(dt){
     burst(barrierWorld(lp),0x54f2e8,2,0.35,0.11,1.1,0.7,0.9);
   }
 }
-/* 施術按下：鬼火按住蓄力、封印/結界按一下即施放（放開不觸發） */
+/* 施術按下：鬼火按住蓄力、封印按一下施放、結界按一下開/關（放開不觸發） */
 function pressCast(source){
   if(currentSpell&&currentSpell.fx==="sealPhase")return startSealCast();
-  if(currentSpell&&currentSpell.fx==="cubeBarrier")return startBarrierCast();
+  if(currentSpell&&currentSpell.fx==="cubeBarrier")return toggleBarrier();
   return startCharge(source);
 }
 /* 即時施放（術式全書「施放此術」） */
 function castSpell(spell){
   if(spell&&spell!==currentSpell)selectSpell(spell,true);
   if(currentSpell&&currentSpell.fx==="sealPhase")return startSealCast();
-  if(currentSpell&&currentSpell.fx==="cubeBarrier")return startBarrierCast();
+  if(currentSpell&&currentSpell.fx==="cubeBarrier")return toggleBarrier();
   if(startCharge("instant"))return releaseCharge();
   return false;
 }
@@ -6610,8 +6629,8 @@ function updatePlayer(dt){
   }
   var moving=Math.abs(fwd)+Math.abs(strafe)>0.08;
   handBob+=dt*(moving?7:2);
-  /* 回復 */
-  player.en=Math.min(player.maxEn,player.en+dt*7.5);
+  /* 回復（結界開啟期間呪力不回復，改為每秒消耗，見 updateBarrier） */
+  if(!barrier)player.en=Math.min(player.maxEn,player.en+dt*7.5);
   if(Math.random()<dt*0.25)player.paper=Math.min(player.maxPaper,player.paper+1);
   /* 相機與手 */
   shake=Math.max(0,shake-dt*1.4);
@@ -6746,8 +6765,16 @@ function updateHud(){
   var buffs=$("buffs");buffs.innerHTML="";
   if(barrier){
     var bd=document.createElement("div");bd.className="buff barrier";
-    bd.textContent="結界護身 剩餘 "+Math.max(0,barrier.dur-barrier.t).toFixed(1)+" 秒";
+    bd.textContent="結界開啟中・每秒消耗 "+BARRIER_DRAIN+" 呪力・呪力 "+Math.floor(player.en);
     buffs.appendChild(bd);
+  }
+  var cb=$("castBtn");
+  if(cb){
+    var lbl=(currentSpell&&currentSpell.fx==="cubeBarrier")?(barrier?"關結界":"開結界"):"施術";
+    if(cb.textContent!==lbl){cb.textContent=lbl;
+      cb.style.fontSize=lbl.length>2?"17px":"";
+      cb.style.letterSpacing=lbl.length>2?".12em":"";
+      cb.style.textIndent=lbl.length>2?".12em":"";}
   }
 }
 var hudTick=0;
@@ -6800,7 +6827,9 @@ function updateSelInfo(){
   var b=document.createElement("b");b.textContent=s.name+"《"+s.phaseLabel+"》";
   el.appendChild(b);
   var slotIdx=quickSlots.indexOf(s.id);
-  el.appendChild(document.createTextNode("　"+s.desc+" 呪力 "+s.cost+"・符咒 "+s.paper+"・冷卻 "+s.cd+" 秒"+
+  el.appendChild(document.createTextNode("　"+s.desc+(s.fx==="cubeBarrier"
+    ?" 呪力 每秒 "+s.cost+"・符咒 "+s.paper+"・開關式"
+    :" 呪力 "+s.cost+"・符咒 "+s.paper+"・冷卻 "+s.cd+" 秒")+
     (slotIdx>=0?"・已在快捷欄第 "+(slotIdx+1)+" 格":"")));
   if(ab)ab.textContent=(slotIdx>=0?"移到快捷列第 ":"放入快捷列第 ")+(assignTarget+1)+" 格";
   var br=document.createElement("br");el.appendChild(br);
@@ -6841,7 +6870,7 @@ function renderMenu(){
     var ds=document.createElement("div");ds.className="ds";ds.textContent=s.desc;
     var meta=document.createElement("div");meta.className="meta";
     var left=document.createElement("span");
-    left.textContent="呪力"+s.cost+" 符"+s.paper+" 冷卻"+s.cd+"s";
+    left.textContent=s.fx==="cubeBarrier"?("呪力每秒"+s.cost+" 符"+s.paper+" 開關式"):("呪力"+s.cost+" 符"+s.paper+" 冷卻"+s.cd+"s");
     var assign=document.createElement("button");assign.type="button";
     assign.className="assign"+(slotIdx>=0?" inQuick":"");
     assign.textContent=slotIdx>=0?"快捷第 "+(slotIdx+1)+" 格":"＋快捷";
@@ -6911,7 +6940,7 @@ function startGame(){
     }
   }catch(e){}
   resetGame();
-  showToast("訓練場修行開始 — 1 鬼火蓄力、2 封印鎖定、3 結界護身");
+  showToast("訓練場修行開始 — 1 鬼火蓄力、2 封印鎖定、3 結界開關");
 }
 function setPaused(v){
   if(!started||dead)return;
