@@ -1,11 +1,11 @@
-/* 最強陰陽師的異世界轉生記 PWA service worker（cache v8）
+/* 最強陰陽師的異世界轉生記 PWA service worker（cache v10）
    策略：
    - 頁面導覽（navigation）一律 network-first：永遠先抓最新版遊戲，
      LINE 的 openExternalBrowser 跳轉不受快取影響；
      只有離線時才退回快取的 index.html，讓已安裝的遊戲能離線開啟（單人可玩）。
    - 同源靜態檔案（圖示、manifest）stale-while-revalidate。
    - 跨源請求完全不攔截、不快取。 */
-var CACHE_NAME = "onmyoji-v9";
+var CACHE_NAME = "onmyoji-v10";
 var PRECACHE = ["index.html", "manifest.webmanifest", "icons/icon.svg"];
 
 self.addEventListener("install", function (event) {
