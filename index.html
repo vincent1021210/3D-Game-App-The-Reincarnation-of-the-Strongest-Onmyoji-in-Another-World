@@ -208,7 +208,7 @@ button:disabled{opacity:.45;cursor:default}
     <h1>最強陰陽師的異世界轉生記</h1>
     <div class="sub">訓 練 場 ・ 重 新 修 行</div>
     <p>你是星河・蘭普洛格。魔力為零，呪力卻深不見底。<br>
-    技能已全部清除，之後一招一招重做。第一招「鬼火」：丟出符紙，藍色火焰自符紙拉出凝聚，按住蓄力最多 5 秒、放開施放。第二招「封印」：符紙飄在面前鎖定最近的敵人（正前方優先），五行陣法在怪物身體中央展開，位相之門大開，怪物慢慢沉入異空間——配合梵文真言念完，封印完成。</p>
+    技能已全部清除，之後一招一招重做。第一招「鬼火」：丟出符紙，藍色火焰自符紙拉出凝聚，按住蓄力最多 5 秒、放開施放。第二招「封印」：符紙飄在面前鎖定最近的敵人（正前方優先），五行陣法在怪物身體中央水平展開，位相之門橫躺腳下大開，怪物慢慢沉入異空間——配合梵文真言念完，封印完成。</p>
     <div class="ctrlGrid">
       <span><b>WASD</b> 移動・<b>滑鼠</b> 視角（點擊畫面鎖定）</span>
       <span><b>左鍵 / F</b> 施術（鬼火按住蓄力・放開施放；封印按一下鎖定）</span>
@@ -4966,7 +4966,7 @@ var SPELLS=[
 SP(["onibi","鬼火之術","火系","火土","Ka do no sō — Onibi no jutsu","onibiCharge",0x4fa8ff,8,0.9,1,34,
   "丟出符紙，藍色火焰自符紙拉出凝聚。按住蓄力（最多 5 秒）放開施放，蓄力越久鬼火球越大、傷害與範圍越高，耗呪力也越多。鬼火撞上怪物或地面時火焰四散，落點一片藍火持續燃燒（未蓄力約 2 秒、滿蓄力約 7 秒），燒傷範圍內的怪物，燒完慢慢熄滅。"]),
 SP(["seal","封印之術","封印","位相","Om Ekam Sapta Viṃśatiḥ Aṣṭādaśa Ekamṭa Nava Dve Sakala Svāha","sealPhase",0x9a6aff,30,2.5,2,0,
-  "非五行陰陽術。符紙飄在面前，鎖定最近的敵人（視角正前方優先）；五行陣法在怪物身體中央展開，接著位相之門大開，怪物上半身慢慢沉入異空間。配合梵文真言念完，封印完成——不是打死，是讓它從這個世界消失。",
+  "非五行陰陽術。符紙飄在面前，鎖定最近的敵人（視角正前方優先）；五行陣法在怪物身體中央水平展開，接著位相之門橫躺腳下大開，怪物上半身慢慢沉入異空間。配合梵文真言念完，封印完成——不是打死，是讓它從這個世界消失。",
   "ओम् एकम् सप्त विंशतिः अष्टादश एकम्ट नव द्वे सकल स्वाह",
   "Om Ekam Sapta Viṃśatiḥ Aṣṭādaśa Ekamṭa Nava Dve Sakala Svāha",
   "非五行・位相封印","按一下施放・鎖定最近敵人（正前方優先）"])
@@ -5906,8 +5906,9 @@ function updateProjectiles(dt){
   }
 }
 /* ---------------- 封印：位相封印 ----------------
-   符紙飄在面前 → 鎖定最近敵人（正前方優先）→ 五行陣法在怪物身體
-   中央展開 → 位相之門大開 → 怪物上半身慢慢沉入 → 咒語念完封印完成。
+   符紙飄在面前 → 鎖定最近敵人（正前方優先）→ 五行陣法水平橫躺在
+   怪物身體中央展開旋轉 → 位相之門橫躺腳下大開 → 怪物上半身慢慢
+   沉入門中 → 咒語念完封印完成。陣面與門面皆平行地面、法向量朝上。
    整段節奏對齊封印咒語錄音長度（sealChantDur）。 */
 var sealCast=null;
 var ENEMY_NAMES={zombie:"殭屍",runner:"疾行者",brute:"巨怪",shaman:"咒術師",wraith:"幽影"};
@@ -6024,47 +6025,56 @@ function pickSealTarget(){
   });
   return bestCone||bestAny;
 }
+/* 位相之門：橫躺在怪物腳下（門面朝上、與地面平行），雙扇門板
+   平躺著向兩側滑開大開，露出門內位相渦流，怪物沉入其中。 */
 function buildSealDoor(e){
   if(!portalTex)portalTex=makePortalTexture();
   if(!doorTex)doorTex=makeDoorTexture();
-  var sc=e.scale,doorW=2.7*sc,doorH=3.5*sc;
-  var away=new THREE.Vector3(e.pos.x-player.pos.x,0,e.pos.z-player.pos.z);
-  if(away.lengthSq()<0.01)away.set(0,0,-1);away.normalize();
+  var sc=e.scale,doorW=2.7*sc,doorL=3.5*sc;
   var g=new THREE.Group();
-  g.position.set(e.pos.x+away.x*1.75*sc,0,e.pos.z+away.z*1.75*sc);
-  g.lookAt(player.pos.x,0,player.pos.z);
+  g.position.set(e.pos.x,0,e.pos.z);
+  /* 門的長軸對齊玩家方向（寬面橫向展開），但整扇門平躺地面 */
+  g.rotation.y=Math.atan2(player.pos.x-e.pos.x,player.pos.z-e.pos.z);
   var frameM=mat(0x6e2a24,0.8),goldM=mat(0xc9a24f,0.45,0.6);
+  /* 兩側門框橫樑（平躺）＋四角金珠 */
   [-1,1].forEach(function(side){
-    var post=new THREE.Mesh(new THREE.BoxGeometry(0.24*sc,doorH+0.35*sc,0.26*sc),frameM);
-    post.position.set(side*(doorW/2+0.1*sc),(doorH+0.35*sc)/2,0);
-    post.castShadow=true;g.add(post);
-    var cap=new THREE.Mesh(new THREE.SphereGeometry(0.17*sc,12,10),goldM);
-    cap.position.set(side*(doorW/2+0.1*sc),doorH+0.45*sc,0);g.add(cap);
+    var rail=new THREE.Mesh(new THREE.BoxGeometry(0.24*sc,0.16*sc,doorL+0.35*sc),frameM);
+    rail.position.set(side*(doorW/2+0.1*sc),0.08*sc,0);
+    rail.castShadow=true;g.add(rail);
+    [-1,1].forEach(function(end){
+      var cap=new THREE.Mesh(new THREE.SphereGeometry(0.17*sc,12,10),goldM);
+      cap.position.set(side*(doorW/2+0.1*sc),0.14*sc,end*(doorL/2+0.18*sc));g.add(cap);
+    });
   });
-  var lintel=new THREE.Mesh(new THREE.BoxGeometry(doorW+1.0*sc,0.32*sc,0.34*sc),frameM);
-  lintel.position.y=doorH+0.28*sc;lintel.castShadow=true;g.add(lintel);
-  var lintel2=new THREE.Mesh(new THREE.BoxGeometry(doorW+0.5*sc,0.2*sc,0.26*sc),goldM);
-  lintel2.position.y=doorH-0.32*sc;g.add(lintel2);
-  /* 門內異空間光 */
-  var glow=new THREE.Mesh(new THREE.PlaneGeometry(doorW,doorH),
+  /* 前後門檻（平躺） */
+  [-1,1].forEach(function(end){
+    var sill=new THREE.Mesh(new THREE.BoxGeometry(doorW+0.45*sc,0.18*sc,0.32*sc),frameM);
+    sill.position.set(0,0.09*sc,end*(doorL/2+0.16*sc));sill.castShadow=true;g.add(sill);
+    var trim=new THREE.Mesh(new THREE.BoxGeometry(doorW+0.1*sc,0.1*sc,0.16*sc),goldM);
+    trim.position.set(0,0.1*sc,end*(doorL/2-0.12*sc));g.add(trim);
+  });
+  /* 門內異空間光：水平面朝上，緩緩旋轉 */
+  var glowSpin=new THREE.Group();glowSpin.position.y=0.05*sc;g.add(glowSpin);
+  var glow=new THREE.Mesh(new THREE.PlaneGeometry(doorW,doorL),
     new THREE.MeshBasicMaterial({map:portalTex,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
-  glow.position.set(0,doorH/2,-0.08*sc);g.add(glow);
-  /* 雙扇門板（鉸鏈在兩側，向外大開） */
+  glow.rotation.x=-Math.PI/2;glowSpin.add(glow);
+  /* 雙扇門板平躺在門框內，施術時向兩側滑開（全程保持水平） */
   var sideM=mat(0x2e1e2a,0.9);
   var faceM=new THREE.MeshStandardMaterial({map:doorTex,roughness:0.85,
     emissive:0x4a3550,emissiveIntensity:0.35,emissiveMap:doorTex});
   function panel(side){
-    var hinge=new THREE.Group();hinge.position.set(side*doorW/2,0,0);
-    var mesh=new THREE.Mesh(new THREE.BoxGeometry(doorW/2,doorH-0.1*sc,0.09*sc),
-      [sideM,sideM,sideM,sideM,faceM,faceM]);
-    mesh.position.set(-side*doorW/4,doorH/2,0);mesh.castShadow=true;hinge.add(mesh);
+    var holder=new THREE.Group();holder.position.set(side*doorW/2,0.1*sc,0);
+    var mesh=new THREE.Mesh(new THREE.BoxGeometry(doorW/2,0.09*sc,doorL-0.1*sc),
+      [sideM,sideM,faceM,faceM,sideM,sideM]);
+    mesh.position.set(-side*doorW/4,0,0);mesh.castShadow=true;holder.add(mesh);
     var paper=talismanMesh(0.36*sc,0.56*sc);
-    paper.position.set(-side*doorW/4,doorH*0.66,0.08*sc);hinge.add(paper);
-    g.add(hinge);return hinge;
+    paper.rotation.x=-Math.PI/2;
+    paper.position.set(-side*doorW/4,0.07*sc,0.55*sc);holder.add(paper);
+    g.add(holder);return holder;
   }
-  var hingeL=panel(-1),hingeR=panel(1);
-  var light=new THREE.PointLight(0x9a6aff,0,15);light.position.set(0,doorH/2,0.7*sc);g.add(light);
-  return{group:g,hingeL:hingeL,hingeR:hingeR,glow:glow,light:light,doorH:doorH};
+  var panelL=panel(-1),panelR=panel(1);
+  var light=new THREE.PointLight(0x9a6aff,0,15);light.position.set(0,0.9*sc,0);g.add(light);
+  return{group:g,panelL:panelL,panelR:panelR,glow:glow,glowSpin:glowSpin,light:light,doorW:doorW};
 }
 function startSealCast(){
   if(!started||paused||menuOpen||dead||charging||sealCast)return false;
@@ -6097,12 +6107,14 @@ function startSealCast(){
   var marker=new THREE.Mesh(new THREE.PlaneGeometry(1,1),
     new THREE.MeshBasicMaterial({map:arrayTex,color:0xffb59d,transparent:true,opacity:0.95,
       depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
+  marker.rotation.order="YXZ";marker.rotation.x=-Math.PI/2;
   group.add(marker);
-  /* 五行陣法（雙層反向旋轉） */
+  /* 五行陣法（水平橫躺、雙層反向旋轉，法向量朝上） */
   function arrayLayer(opacity){
     var m=new THREE.Mesh(new THREE.PlaneGeometry(1,1),
       new THREE.MeshBasicMaterial({map:arrayTex,transparent:true,opacity:0,
         depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
+    m.rotation.order="YXZ";m.rotation.x=-Math.PI/2;
     m.userData.baseOpacity=opacity;group.add(m);return m;
   }
   var array=arrayLayer(0.95),array2=arrayLayer(0.6);
@@ -6203,18 +6215,17 @@ function updateSeal(dt){
   s.marker.position.set(e.pos.x,Math.max(0.55,2.8*sc+e.pos.y),e.pos.z);
   var mScale=1.15*sc*(1+0.1*Math.sin(elapsed*6));
   s.marker.scale.set(mScale,mScale,1);
-  s.marker.lookAt(camera.position);s.marker.rotateZ(elapsed*1.6);
+  s.marker.rotation.y=elapsed*1.6; /* 水平陣環繞 Y 軸旋轉，法向量朝上 */
   s.marker.material.opacity=0.95*markerFade;
-  /* --- 五行陣法：身體中央展開旋轉 --- */
+  /* --- 五行陣法：水平橫躺在身體中央展開旋轉（法向量朝上） --- */
   var aIn=segP(p,0.10,0.30),aOut=segP(p,0.82,0.95);
-  var aScale=(0.25+2.05*sc)*aIn*(1-0.72*aOut);
+  var aScale=(0.3+2.6*sc)*aIn*(1-0.72*aOut);
   var centerY=Math.max(0.32,1.15*sc+e.pos.y*0.65);
   [s.array,s.array2].forEach(function(layer,i){
     layer.position.set(e.pos.x,centerY,e.pos.z);
     var ls=aScale*(i?0.62:1);
     layer.scale.set(Math.max(0.01,ls),Math.max(0.01,ls),1);
-    layer.lookAt(camera.position);
-    layer.rotateZ(elapsed*(i?-1.35:0.85));
+    layer.rotation.y=elapsed*(i?-1.35:0.85);
     layer.material.opacity=layer.userData.baseOpacity*aIn*(1-aOut);
   });
   s.arrayLight.position.set(e.pos.x,centerY,e.pos.z);
@@ -6234,21 +6245,24 @@ function updateSeal(dt){
   bp.array[3]=e.pos.x;bp.array[4]=centerY;bp.array[5]=e.pos.z;
   bp.needsUpdate=true;
   s.beam.material.opacity=(0.1+0.3*aIn)*(1-aOut)*(1-outro);
-  /* --- 位相之門：升起後大開，結尾關閉 --- */
+  /* --- 位相之門：橫躺腳下展開，雙扇平躺向兩側滑開大開，結尾闔上 --- */
   var dIn=segP(p,0.42,0.56),open=segP(p,0.50,0.68),close=segP(p,0.90,1);
   var openAmt=open*(1-close);
-  s.door.group.position.y=-s.door.doorH*(1-dIn)*0.94;
-  s.door.hingeL.rotation.y=-openAmt*1.85;
-  s.door.hingeR.rotation.y=openAmt*1.85;
+  var dScale=0.55+0.45*dIn;
+  s.door.group.scale.set(dScale,1,dScale);
+  s.door.group.position.y=-0.22*sc*(1-dIn);
+  s.door.panelL.position.x=-(s.door.doorW/2)*(1+0.96*openAmt);
+  s.door.panelR.position.x=(s.door.doorW/2)*(1+0.96*openAmt);
+  s.door.panelL.position.y=s.door.panelR.position.y=(0.1-0.065*openAmt)*sc;
   s.door.glow.material.opacity=(0.2+0.8*openAmt)*dIn;
-  s.door.glow.rotation.z=elapsed*0.35;
+  s.door.glowSpin.rotation.y=elapsed*0.35;
   s.door.light.intensity=2.4*openAmt*dIn;
   if(p>=0.50&&!s.cues.door){s.cues.door=true;
     tone(98,2.6,0.03,"sine",65);tone(147,2.4,0.018,"sine",98);
     noiseBurst(1.6,0.016,320,"lowpass",90);}
   /* --- 腳下位相渦流 --- */
   var pIn=segP(p,0.48,0.64),pOut=segP(p,0.90,1);
-  var portalScale=Math.max(0.01,3.1*sc*pIn*(1-0.92*pOut));
+  var portalScale=Math.max(0.01,2.55*sc*pIn*(1-0.92*pOut));
   s.portalGroup.scale.set(portalScale,1,portalScale);
   s.portalGroup.rotation.y=elapsed*1.25;
   s.portal.material.opacity=0.95*pIn*(1-pOut);
