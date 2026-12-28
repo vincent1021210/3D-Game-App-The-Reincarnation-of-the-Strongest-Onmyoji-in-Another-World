@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#141a2e">
-<meta name="description" content="最強陰陽師的異世界轉生記 — 3D 第一人稱陰陽術訓練場。「鬼火」符紙蓄力藍色火焰、「封印」五行陣法開位相之門沉沒怪物、「結界」八張符紙張開青藍立方體結界跟隨護身，開關式、開啟期間每秒消耗呪力。「毒火」紫色毒焰蓄力凝聚，命中四散燃燒並使怪物中毒。">
+<meta name="description" content="最強陰陽師的異世界轉生記 — 3D 第一人稱陰陽術訓練場。「鬼火」符紙蓄力藍色火焰、「封印」五行陣法開位相之門沉沒怪物、「結界」八張符紙張開青藍立方體結界跟隨護身，開關式、開啟期間每秒消耗呪力。「毒火」集氣時紫色能量線條旋轉匯聚，釋放毒火球以火焰射出，命中以線條放射炸開、持續燃燒並使怪物中毒。">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -79,6 +79,8 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 #chargeFill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#1c4fd8,#4fa8ff,#bfe8ff);transition:width .05s linear}
 #chargeBar.full #chargeFill{background:linear-gradient(90deg,#4fa8ff,#bfe8ff,#ffffff)}
 #chargeBar.seal #chargeFill{background:linear-gradient(90deg,#5e3aa8,#9a6aff,#e8d9ff)}
+#chargeBar.dokuka #chargeFill{background:linear-gradient(90deg,#8a1fd8,#e040ff,#ffc0ff)}
+#chargeBar.dokuka.full #chargeFill{background:linear-gradient(90deg,#e040ff,#ffc0ff,#ffffff)}
 #chargeLabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.25em;color:#eaf6ff;text-shadow:0 1px 4px #000}
 .qslot.empty{opacity:.55;border-style:dashed}
 .qslot.empty .n{color:#9fb4d8}
@@ -208,7 +210,7 @@ button:disabled{opacity:.45;cursor:default}
     <h1>最強陰陽師的異世界轉生記</h1>
     <div class="sub">訓 練 場 ・ 重 新 修 行</div>
     <p>你是星河・蘭普洛格。魔力為零，呪力卻深不見底。<br>
-    技能已全部清除，之後一招一招重做。第一招「鬼火」：丟出符紙，藍色火焰自符紙拉出凝聚，按住蓄力最多 5 秒、放開施放。第二招「封印」：符紙飄在面前鎖定最近的敵人（正前方優先），五行陣法在怪物身體中央水平展開，位相之門橫躺腳下大開，怪物慢慢沉入異空間——配合梵文真言念完，封印完成。第三招「結界」：八張符紙飛到立方體的八個角，青藍結界展開罩住自己並跟隨移動，怪物進不來、攻擊被擋下。結界是開關式：再按一次施術鈕關閉，開啟期間每秒消耗 4 點呪力，呪力耗盡自動關閉。第四招「毒火」：和鬼火一樣丟出符紙蓄力，紫色毒焰凝聚成帶尖刺的粉紫火球，命中四散燃燒，怪物中毒持續扣血、冒紫色毒霧。</p>
+    技能已全部清除，之後一招一招重做。第一招「鬼火」：丟出符紙，藍色火焰自符紙拉出凝聚，按住蓄力最多 5 秒、放開施放。第二招「封印」：符紙飄在面前鎖定最近的敵人（正前方優先），五行陣法在怪物身體中央水平展開，位相之門橫躺腳下大開，怪物慢慢沉入異空間——配合梵文真言念完，封印完成。第三招「結界」：八張符紙飛到立方體的八個角，青藍結界展開罩住自己並跟隨移動，怪物進不來、攻擊被擋下。結界是開關式：再按一次施術鈕關閉，開啟期間每秒消耗 4 點呪力，呪力耗盡自動關閉。第四招「毒火」：丟出符紙集氣，紫色能量線條從四周旋轉匯聚到符紙前方，凝成粉紫核心、長尖刺放射、毒液碎片環繞旋轉的毒火球；放開以火焰方式射出，命中以紫色線條旋轉放射炸開，落點持續燃燒，怪物中毒持續扣血、冒紫色毒霧。</p>
     <div class="ctrlGrid">
       <span><b>WASD</b> 移動・<b>滑鼠</b> 視角（點擊畫面鎖定）</span>
       <span><b>左鍵 / F</b> 施術（鬼火・毒火按住蓄力・放開施放；封印按一下施放；結界按一下開、再按一下關）</span>
@@ -4956,7 +4958,8 @@ window.addEventListener("error",function(e){var b=document.getElementById("errBo
    第一招：鬼火（按住蓄力、放開施放）。
    第二招：封印（位相封印，鎖定最近敵人、正前方優先，配合咒語念完）。
    第三招：結界（八張符紙在立方體八角，青藍結界跟隨使用者護身）。
-   第四招：毒火（紫色毒焰蓄力，命中四散燃燒＋中毒）。
+   第四招：毒火（三階段——集氣：紫色能量線條旋轉匯聚；釋放：毒火球以火焰射出；
+   爆炸：紫色線條旋轉放射炸開，之後持續燃燒＋中毒）。
    術式全書與快捷欄框架保留；同一技能在快捷欄只能存在一格。
    ============================================================ */
 function SP(r){return{id:r[0],name:r[1],cat:r[2],phase:r[3],pron:r[4],fx:r[5],color:r[6],cost:r[7],cd:r[8],paper:r[9],dmg:r[10],desc:r[11],
@@ -4978,7 +4981,7 @@ SP(["barrier","結界之術","結界","結界","Kekkai no jutsu — Kyūkyū nyo
   "Kekkai no jutsu — Kyūkyū nyo ritsuryō",
   "非五行・結界術","按一下開・再按一下關・每秒耗呪力 4"]),
 SP(["dokuka","毒火之術","火系","木火土","Moku ka do no sō — Dokuka no jutsu","dokukaCharge",0xb44dff,10,1.1,1,30,
-  "丟出符紙，紫色毒焰自符紙拉出凝聚成粉紫色火球，尖刺火焰向外放射、周圍散布毒火碎片。按住蓄力（最多 5 秒）放開施放，蓄力越久火球越大越強、耗呪力也越多。命中時毒火四散，落點一片紫火持續燃燒（未蓄力約 2 秒、滿蓄力約 7 秒）；被毒火燒到的怪物會中毒，身上冒紫色毒霧、持續扣血並略為變慢，中毒時間同樣依蓄力（約 2 秒到 7 秒）。"])
+  "丟出符紙集氣：紫色能量線條從四周旋轉匯聚、被吸入符紙前方，蓄力越久匯聚越強，凝成粉紫核心、長尖刺放射、橢圓毒液碎片環繞旋轉的毒火球。按住蓄力（最多 5 秒）放開，以火焰方式射出（火球旋轉＋火焰拖尾），蓄力越久火球越大越強、耗呪力也越多。命中時以紫色能量線條旋轉放射炸開，落點一片紫火持續燃燒（未蓄力約 2 秒、滿蓄力約 7 秒）；被毒火燒到的怪物會中毒，身上冒紫色毒霧、持續扣血並略為變慢，中毒時間同樣依蓄力（約 2 秒到 7 秒）。"])
 ];
 var SPELL_BY_ID={};SPELLS.forEach(function(s){SPELL_BY_ID[s.id]=s;});
 var CATS=["全部"].concat(SPELLS.map(function(s){return s.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
@@ -5520,6 +5523,7 @@ try{var _sealProbe=new Audio(SPELL_AUDIO.seal);_sealProbe.preload="metadata";
 }catch(e){}
 var charging=false,chargeT=0,chargeLevel=0,chargeFullCued=false,chargeSource=null,chargeSpell=null;
 var chargePaper=null,chargeOrb=null,chargeOrbPoison=null,strandPts=null,strandData=[];
+var gatherGroup=null,gatherData=[]; /* 毒火集氣：紫色能量線條旋轉匯聚 */
 function chargeKind(spell){return spell&&spell.fx==="dokukaCharge"?"dokuka":"onibi";}
 var projectiles=[],chargeNoise=null;
 var CHARGE_MAX=5;
@@ -5548,12 +5552,12 @@ var FLAME_PALETTES={
            ["rgba(220,245,255,0.95)","rgba(140,220,255,0.65)","rgba(80,180,255,0)"],
            ["rgba(120,200,255,0.5)","rgba(40,110,255,0)"],
            ["rgba(90,170,255,0.35)","rgba(30,80,220,0)"]]},
-  dokuka:{core:0xffe3ff,mid:0xc03dff,light:0xb44dff,strand:0xe08aff,spark:0xd86aff,ember:0xff9ae0,
-    blobs:[["rgba(120,20,220,0.6)","rgba(90,10,180,0.32)","rgba(50,0,120,0)"],
-           ["rgba(200,60,255,0.8)","rgba(150,30,230,0.4)","rgba(90,10,180,0)"],
-           ["rgba(255,225,255,0.98)","rgba(240,150,255,0.7)","rgba(200,60,255,0)"],
-           ["rgba(225,110,255,0.55)","rgba(150,30,230,0)"],
-           ["rgba(200,80,255,0.4)","rgba(110,10,200,0)"]]}
+  dokuka:{core:0xffe8ff,mid:0xe040ff,light:0xd86aff,strand:0xffaaff,spark:0xf08aff,ember:0xffb0e8,
+    blobs:[["rgba(170,40,255,0.85)","rgba(130,20,230,0.5)","rgba(80,0,170,0)"],
+           ["rgba(235,90,255,0.95)","rgba(200,50,255,0.6)","rgba(130,20,230,0)"],
+           ["rgba(255,240,255,1)","rgba(255,175,255,0.9)","rgba(235,90,255,0)"],
+           ["rgba(250,150,255,0.8)","rgba(200,50,255,0)"],
+           ["rgba(240,120,255,0.65)","rgba(160,30,240,0)"]]}
 };
 function flamePalette(kind){return FLAME_PALETTES[kind]||FLAME_PALETTES.onibi;}
 var flameTexCache={};
@@ -5583,49 +5587,51 @@ function flameSprite(scale,opacity,kind){
   return sp;
 }
 /* 火球：白熱核心＋內焰＋外焰＋火光，搖曳由 update 驅動。
-   毒火另加尖刺火焰放射（細長錐體向外刺出）與環繞的紫色毒滴碎片，照截圖造型。 */
+   毒火照附圖：粉紫色核心、長尖刺放射、橢圓毒液碎片環繞，整體旋轉（見 flickerFlame）。
+   毒火核心/火焰/尖刺/碎片全部放大加亮，第一人稱蓄力與飛行都清楚看得到。 */
 function makeFlameBall(r,kind){
   kind=kind||"onibi";
-  var pal=flamePalette(kind);
+  var pal=flamePalette(kind),dok=kind==="dokuka";
   var g=new THREE.Group();
-  var core=new THREE.Mesh(new THREE.SphereGeometry(r*0.52,18,14),
-    new THREE.MeshBasicMaterial({color:pal.core,transparent:true,opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false}));
+  var core=new THREE.Mesh(new THREE.SphereGeometry(r*(dok?0.66:0.52),18,14),
+    new THREE.MeshBasicMaterial({color:pal.core,transparent:true,opacity:dok?1:0.95,blending:THREE.AdditiveBlending,depthWrite:false}));
   g.add(core);
-  var mid=new THREE.Mesh(new THREE.SphereGeometry(r*0.85,18,14),
-    new THREE.MeshBasicMaterial({color:pal.mid,transparent:true,opacity:0.55,blending:THREE.AdditiveBlending,depthWrite:false}));
+  var mid=new THREE.Mesh(new THREE.SphereGeometry(r*(dok?1.0:0.85),18,14),
+    new THREE.MeshBasicMaterial({color:pal.mid,transparent:true,opacity:dok?0.72:0.55,blending:THREE.AdditiveBlending,depthWrite:false}));
   g.add(mid);
-  var inner=flameSprite(r*3.1,0.95,kind);inner.position.y=r*0.35;g.add(inner);
-  var outer=flameSprite(r*5.2,0.5,kind);outer.position.y=r*0.55;g.add(outer);
-  var outer2=flameSprite(r*4.2,0.38,kind);outer2.position.y=r*0.3;
+  var inner=flameSprite(r*(dok?3.9:3.1),dok?1:0.95,kind);inner.position.y=r*0.35;g.add(inner);
+  var outer=flameSprite(r*(dok?6.2:5.2),dok?0.72:0.5,kind);outer.position.y=r*0.55;g.add(outer);
+  var outer2=flameSprite(r*(dok?5.0:4.2),dok?0.55:0.38,kind);outer2.position.y=r*0.3;
   outer2.material.rotation=2.4;g.add(outer2);
-  var light=new THREE.PointLight(pal.light,1.6,13);g.add(light);
+  var light=new THREE.PointLight(pal.light,dok?2.2:1.6,13);g.add(light);
   var spikes=null,shards=null;
-  if(kind==="dokuka"){
+  if(dok){
     spikes=new THREE.Group();g.add(spikes);
-    var spikeMat=new THREE.MeshBasicMaterial({color:0xe88aff,transparent:true,opacity:0.75,
+    var spikeMat=new THREE.MeshBasicMaterial({color:0xffc4ff,transparent:true,opacity:0.92,
       blending:THREE.AdditiveBlending,depthWrite:false});
-    var spikeMat2=new THREE.MeshBasicMaterial({color:0x9a2fe0,transparent:true,opacity:0.55,
+    var spikeMat2=new THREE.MeshBasicMaterial({color:0xc44dff,transparent:true,opacity:0.8,
       blending:THREE.AdditiveBlending,depthWrite:false});
-    for(var i=0;i<16;i++){
-      var len=r*rand(1.7,3.1);
-      var cone=new THREE.Mesh(new THREE.ConeGeometry(r*0.13,len,6),i%2?spikeMat:spikeMat2);
+    for(var i=0;i<20;i++){
+      var len=r*rand(2.3,4.1); /* 長尖刺放射，照附圖 */
+      var cone=new THREE.Mesh(new THREE.ConeGeometry(r*0.12,len,6),i%2?spikeMat:spikeMat2);
       var th=rand(0,Math.PI*2),ph=Math.acos(rand(-1,1));
       var dir=new THREE.Vector3(Math.sin(ph)*Math.cos(th),Math.cos(ph),Math.sin(ph)*Math.sin(th));
-      cone.position.copy(dir).multiplyScalar(r*0.7+len*0.32);
+      cone.position.copy(dir).multiplyScalar(r*0.75+len*0.34);
       cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
       cone.userData.len=len;cone.userData.dir=dir;
       spikes.add(cone);
     }
     shards=new THREE.Group();g.add(shards);
-    var shardMat=new THREE.MeshBasicMaterial({color:0xc44dff,transparent:true,opacity:0.85,
-      blending:THREE.AdditiveBlending,depthWrite:false});
-    for(var j=0;j<22;j++){
-      var sh=new THREE.Mesh(new THREE.OctahedronGeometry(r*rand(0.09,0.17)),shardMat);
-      sh.scale.set(1,rand(2.2,3.4),1); /* 拉長的毒滴碎片 */
-      var a2=rand(0,Math.PI*2),rr=r*rand(1.5,2.6),yy=rand(-1.1,1.1)*r;
+    /* 橢圓毒液碎片：實心粉紫（不用加色混合，避免被背景吃掉），照附圖四周環繞 */
+    var shardMat=new THREE.MeshBasicMaterial({color:0xea9aff,transparent:true,opacity:0.96,depthWrite:false});
+    var shardMat2=new THREE.MeshBasicMaterial({color:0xc86aff,transparent:true,opacity:0.96,depthWrite:false});
+    for(var j=0;j<26;j++){
+      var sh=new THREE.Mesh(new THREE.SphereGeometry(r*rand(0.13,0.2),12,10),j%2?shardMat:shardMat2);
+      sh.scale.set(0.72,rand(2.5,3.8),0.42); /* 拉長的橢圓毒液碎片 */
+      var a2=rand(0,Math.PI*2),rr=r*rand(1.8,3.1),yy=rand(-1.25,1.25)*r;
       sh.position.set(Math.cos(a2)*rr,yy,Math.sin(a2)*rr);
       sh.rotation.set(rand(0,3),rand(0,3),rand(0,3));
-      sh.userData={a:a2,rr:rr,y:yy,sp:rand(0.7,1.6)*(Math.random()<0.5?-1:1)};
+      sh.userData={a:a2,rr:rr,y:yy,sp:rand(1.1,2.2)};
       shards.add(sh);
     }
   }
@@ -5640,21 +5646,32 @@ function flickerFlame(g,level){
   p.inner.scale.set(p.inner.userData.baseScale*f1,p.inner.userData.baseScale*1.25*f2,1);
   p.outer.scale.set(p.outer.userData.baseScale*f2,p.outer.userData.baseScale*1.25*f1,1);
   p.outer2.scale.set(p.outer2.userData.baseScale*(2-f1),p.outer2.userData.baseScale*1.25*(2-f2),1);
-  p.inner.material.rotation=Math.sin(t*3.1)*0.16;
-  p.outer.material.rotation=Math.sin(t*2.3+2)*0.22;
+  if(p.kind==="dokuka"){
+    /* 毒火整體旋轉：火焰舌、尖刺、碎片同向轉，蓄力越久轉越快 */
+    var spin=2.4+3.2*(level||0);
+    p.inner.material.rotation=t*spin;
+    p.outer.material.rotation=-t*spin*0.7;
+    p.outer2.material.rotation=t*spin*0.5+2.4;
+  }else{
+    p.inner.material.rotation=Math.sin(t*3.1)*0.16;
+    p.outer.material.rotation=Math.sin(t*2.3+2)*0.22;
+  }
   p.core.scale.setScalar(1+Math.sin(t*31)*0.08);
   p.light.intensity=(1.1+2.4*(level||0))*(0.88+Math.sin(t*27)*0.10+Math.sin(t*41)*0.06);
   p.light.distance=10+9*(level||0);
   if(p.spikes){
-    p.spikes.rotation.y=t*0.9;p.spikes.rotation.x=Math.sin(t*1.7)*0.35;
+    p.spikes.rotation.y=t*(2.2+2.6*(level||0));
+    p.spikes.rotation.x=Math.sin(t*1.7)*0.35;
+    p.spikes.rotation.z=Math.cos(t*1.3)*0.25;
     var pulse=1+Math.sin(t*19)*0.13+Math.sin(t*29+1)*0.09;
     p.spikes.scale.setScalar(pulse);
   }
   if(p.shards){
     p.shards.children.forEach(function(sh){
-      var u=sh.userData;u.a+=0.016*u.sp*(1+(level||0));
+      var u=sh.userData;u.a+=0.03*u.sp*(1+1.4*(level||0)); /* 碎片繞著火球旋轉 */
       sh.position.set(Math.cos(u.a)*u.rr,u.y+Math.sin(t*3+u.a*4)*p.r*0.14,Math.sin(u.a)*u.rr);
-      sh.rotation.x+=0.03;sh.rotation.z+=0.021;
+      sh.rotation.x+=0.05;sh.rotation.z+=0.04;
+      sh.rotation.y=-u.a; /* 碎片長軸沿切線，像附圖環繞排列 */
     });
   }
 }
@@ -5724,6 +5741,21 @@ function ensureChargeFx(){
   strandPts.visible=false;strandPts.frustumCulled=false;scene.add(strandPts);
   strandData=[];
   for(var i=0;i<N;i++)strandData.push({t:Math.random(),speed:rand(0.55,1.15),phase:rand(0,6.28),rad:rand(0.05,0.3)});
+  /* 毒火集氣能量線條：一根根細長紫色光絲，從四周旋轉著被吸入毒火球。
+     用實體細錐（不是 1px 的 Line），手機上也清楚看得到。 */
+  gatherGroup=new THREE.Group();gatherGroup.visible=false;scene.add(gatherGroup);
+  var gMatA=new THREE.MeshBasicMaterial({color:0xffb8ff,transparent:true,opacity:0.95,
+    blending:THREE.AdditiveBlending,depthWrite:false});
+  var gMatB=new THREE.MeshBasicMaterial({color:0xd040ff,transparent:true,opacity:0.9,
+    blending:THREE.AdditiveBlending,depthWrite:false});
+  var gGeo=new THREE.ConeGeometry(0.032,1,6);
+  gatherData=[];
+  for(var gi=0;gi<46;gi++){
+    var streak=new THREE.Mesh(gGeo,gi%2?gMatA:gMatB);
+    streak.frustumCulled=false;gatherGroup.add(streak);
+    gatherData.push({mesh:streak,a:rand(0,Math.PI*2),rad:rand(0.5,3.0),
+      speed:rand(0.85,1.5),zOff:rand(-0.45,0.45),len:rand(0.55,1.05)});
+  }
 }
 function setChargeFxVisible(v){
   ensureChargeFx();
@@ -5731,8 +5763,10 @@ function setChargeFxVisible(v){
   var kind=v?chargeKind(chargeSpell||currentSpell):null;
   chargeOrb.visible=v&&kind==="onibi";
   chargeOrbPoison.visible=v&&kind==="dokuka";
+  gatherGroup.visible=v&&kind==="dokuka"; /* 集氣匯聚線條只有毒火 */
   if(v)strandPts.material.color.setHex(flamePalette(kind).strand);
   $("chargeBar").classList.toggle("hidden",!v);
+  $("chargeBar").classList.toggle("dokuka",v&&kind==="dokuka");
   if(!v)$("chargeBar").classList.remove("full");
 }
 function startCharge(source){
@@ -5771,8 +5805,10 @@ function releaseCharge(){
 }
 function chargePositions(){
   var dir=new THREE.Vector3();camera.getWorldDirection(dir);
-  var paper=camera.position.clone().addScaledVector(dir,1.05);paper.y-=0.16;
-  var orb=camera.position.clone().addScaledVector(dir,1.5);orb.y+=0.02;
+  var dok=chargeKind(chargeSpell)==="dokuka";
+  /* 毒火球尖刺長、碎片環繞範圍大，凝聚點放遠一點，不被符紙/手擋住、整顆看得到 */
+  var paper=camera.position.clone().addScaledVector(dir,dok?1.2:1.05);paper.y-=0.16;
+  var orb=camera.position.clone().addScaledVector(dir,dok?1.95:1.5);orb.y+=0.02;
   return{dir:dir,paper:paper,orb:orb};
 }
 function updateCharge(dt){
@@ -5789,29 +5825,65 @@ function updateCharge(dt){
   var kind=chargeKind(chargeSpell),pal=flamePalette(kind);
   var orbMesh=kind==="dokuka"?chargeOrbPoison:chargeOrb;
   orbMesh.position.copy(pos.orb);orbMesh.position.y+=bobY*0.6;
-  var orbScale=0.32+1.65*lvl; /* 火球隨蓄力長大 */
+  /* 火球隨蓄力長大；毒火一開始就夠大，集氣全程看得到火 */
+  var orbScale=kind==="dokuka"?0.62+1.85*lvl:0.32+1.65*lvl;
   orbMesh.scale.setScalar(orbScale);
   flickerFlame(orbMesh,lvl);
-  /* 藍色光絲：粒子自符紙螺旋拉向火球凝聚 */
   var right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0);
   var up=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1);
+  if(kind==="dokuka"){
+    /* 集氣第一階段：紫色能量線條從四周旋轉匯聚、被吸入毒火球，
+       蓄力越久吸入越快、線條越長越亮、匯聚範圍越大 */
+    var spinDir=1;
+    for(var gi=0;gi<gatherData.length;gi++){
+      var gd=gatherData[gi];
+      gd.a+=dt*spinDir*(2.0+3.4*lvl)*gd.speed; /* 旋轉 */
+      gd.rad-=dt*(1.15+2.1*lvl)*gd.speed; /* 向中心匯聚 */
+      if(gd.rad<0.22){gd.rad=rand(2.1,3.1)+1.1*lvl;gd.a=rand(0,Math.PI*2);gd.zOff=rand(-0.45,0.45);}
+      var ca=Math.cos(gd.a),sa=Math.sin(gd.a);
+      var gx=pos.orb.x+(right.x*ca+up.x*sa*0.85)*gd.rad+pos.dir.x*gd.zOff*(gd.rad/3);
+      var gy=pos.orb.y+bobY*0.6+(right.y*ca+up.y*sa*0.85)*gd.rad+pos.dir.y*gd.zOff*(gd.rad/3);
+      var gz=pos.orb.z+(right.z*ca+up.z*sa*0.85)*gd.rad+pos.dir.z*gd.zOff*(gd.rad/3);
+      gd.mesh.position.set(gx,gy,gz);
+      /* 線條方向：切線（旋轉）＋向內（匯聚），尖端朝吸入方向 */
+      var tx=-sa*spinDir,ty=ca*spinDir*0.85;
+      var dirV=new THREE.Vector3(
+        right.x*(tx*0.8-ca*0.6)+up.x*(ty*0.8-sa*0.6*0.85),
+        right.y*(tx*0.8-ca*0.6)+up.y*(ty*0.8-sa*0.6*0.85),
+        right.z*(tx*0.8-ca*0.6)+up.z*(ty*0.8-sa*0.6*0.85)).normalize();
+      gd.mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dirV);
+      var gLen=gd.len*(0.65+1.15*lvl)*(0.45+0.55*clamp(gd.rad/2.6,0,1));
+      gd.mesh.scale.set(1+0.9*lvl,gLen,1+0.9*lvl);
+      gd.mesh.material.opacity=0.95;
+    }
+  }
+  /* 光絲粒子：鬼火自符紙螺旋拉向火球；毒火從四周旋轉吸入毒火球 */
   var attr=strandPts.geometry.getAttribute("position");
   for(var i=0;i<strandData.length;i++){
     var d=strandData[i];
     d.t+=dt*d.speed*(0.75+1.5*lvl);
     if(d.t>1){d.t=0;d.phase=rand(0,6.28);d.rad=rand(0.05,0.3);}
     var e=d.t*d.t*(3-2*d.t); /* smoothstep */
-    var swirl=d.rad*(1-e)*(0.5+lvl);
-    var px=pos.paper.x+(pos.orb.x-pos.paper.x)*e
-      +(right.x*Math.cos(d.phase+e*11)+up.x*Math.sin(d.phase+e*11))*swirl;
-    var py=pos.paper.y+bobY+(pos.orb.y-pos.paper.y)*e
-      +(right.y*Math.cos(d.phase+e*11)+up.y*Math.sin(d.phase+e*11))*swirl;
-    var pz=pos.paper.z+(pos.orb.z-pos.paper.z)*e
-      +(right.z*Math.cos(d.phase+e*11)+up.z*Math.sin(d.phase+e*11))*swirl;
+    var px,py,pz;
+    if(kind==="dokuka"){
+      var ang=d.phase+e*9+elapsed*1.5;
+      var rr=(1-e)*(2.3+1.3*lvl)+0.14;
+      px=pos.orb.x+(right.x*Math.cos(ang)+up.x*Math.sin(ang)*0.85)*rr;
+      py=pos.orb.y+bobY*0.6+(right.y*Math.cos(ang)+up.y*Math.sin(ang)*0.85)*rr;
+      pz=pos.orb.z+(right.z*Math.cos(ang)+up.z*Math.sin(ang)*0.85)*rr;
+    }else{
+      var swirl=d.rad*(1-e)*(0.5+lvl);
+      px=pos.paper.x+(pos.orb.x-pos.paper.x)*e
+        +(right.x*Math.cos(d.phase+e*11)+up.x*Math.sin(d.phase+e*11))*swirl;
+      py=pos.paper.y+bobY+(pos.orb.y-pos.paper.y)*e
+        +(right.y*Math.cos(d.phase+e*11)+up.y*Math.sin(d.phase+e*11))*swirl;
+      pz=pos.paper.z+(pos.orb.z-pos.paper.z)*e
+        +(right.z*Math.cos(d.phase+e*11)+up.z*Math.sin(d.phase+e*11))*swirl;
+    }
     attr.array[i*3]=px;attr.array[i*3+1]=py;attr.array[i*3+2]=pz;
   }
   attr.needsUpdate=true;
-  strandPts.material.size=0.045+0.05*lvl;
+  strandPts.material.size=kind==="dokuka"?0.075+0.065*lvl:0.045+0.05*lvl;
   /* 火星自火球竄出 */
   if(Math.random()<dt*(8+26*lvl))
     burst(pos.orb,pal.spark,2,0.8,0.11,0.7,1.6,1.3);
@@ -5838,10 +5910,11 @@ function updateCharge(dt){
 function fireChargeBall(level,spell){
   var kind=chargeKind(spell),pal=flamePalette(kind);
   var dir=new THREE.Vector3();camera.getWorldDirection(dir);
-  var start=camera.position.clone().addScaledVector(dir,1.25);
-  var r=0.3+0.72*level;
+  var start=camera.position.clone().addScaledVector(dir,kind==="dokuka"?1.6:1.25);
+  /* 毒火釋放第二階段：以火焰方式射出，火球本體夠大、旋轉飛行 */
+  var r=kind==="dokuka"?0.44+0.78*level:0.3+0.72*level;
   var mesh=makeFlameBall(r,kind);mesh.position.copy(start);scene.add(mesh);
-  projectiles.push({mesh:mesh,vel:dir.multiplyScalar(25+9*level),level:level,r:r,kind:kind,
+  projectiles.push({mesh:mesh,vel:dir.multiplyScalar(kind==="dokuka"?22+8*level:25+9*level),level:level,r:r,kind:kind,
     dmg:kind==="dokuka"?30+80*level:34+96*level,
     radius:kind==="dokuka"?2.6+3.8*level:2.4+3.6*level,life:3.2,trail:0});
   burst(start,pal.light,Math.round(16+26*level),2.6,0.18,0.6,0.4,1);
@@ -5943,21 +6016,52 @@ function explodeChargeBall(p,pos){
   burst(pos,pal.core,Math.round(16+26*lvl),3,0.2,0.7,0.6,1.8);
   burst(pos,pal.ember,Math.round(10+20*lvl),3.8,0.16,0.8,-3,2.2); /* 火星／毒滴四散 */
   if(kind==="dokuka"){
-    /* 紫色毒滴碎片向外飛散落地（照截圖周圍散布的毒火碎片） */
-    var shardMat=new THREE.MeshBasicMaterial({color:0xc44dff,transparent:true,opacity:0.9,
+    /* 爆炸第三階段：以線條方式炸出去——一根根紫色能量線條旋轉放射四散。
+       線條一邊向外飛、一邊繞爆炸中心旋轉（速度方向持續偏轉），之後落點持續燃燒/中毒照舊。 */
+    var lineMatA=new THREE.MeshBasicMaterial({color:0xffb8ff,transparent:true,opacity:0.96,
       blending:THREE.AdditiveBlending,depthWrite:false});
-    for(var si=0;si<Math.round(14+18*lvl);si++){
-      var shard=new THREE.Mesh(new THREE.OctahedronGeometry(rand(0.07,0.15)),shardMat);
-      shard.scale.set(1,rand(2.4,3.6),1);
+    var lineMatB=new THREE.MeshBasicMaterial({color:0xd040ff,transparent:true,opacity:0.92,
+      blending:THREE.AdditiveBlending,depthWrite:false});
+    var lineGeo=new THREE.ConeGeometry(0.045,1,6);
+    var lineCount=Math.round(34+30*lvl);
+    for(var li=0;li<lineCount;li++){
+      var line=new THREE.Mesh(lineGeo,(li%2?lineMatA:lineMatB).clone());
+      line.position.copy(pos);line.frustumCulled=false;
+      var la=li/lineCount*Math.PI*2+rand(-0.2,0.2);
+      var lv=new THREE.Vector3(Math.cos(la)*rand(5,9)*(0.65+lvl),
+        rand(0.5,4.6)*(0.6+lvl),Math.sin(la)*rand(5,9)*(0.65+lvl));
+      var lLen=rand(0.9,1.7)*(0.7+0.9*lvl);
+      (function(m,v,len,spin){
+        addFx(m,rand(0.75,1.15),function(t,dt){
+          /* 速度繞 Y 軸旋轉偏轉 → 線條螺旋放射 */
+          var cs=Math.cos(spin*dt),sn=Math.sin(spin*dt);
+          var vx=v.x*cs-v.z*sn,vz=v.x*sn+v.z*cs;v.x=vx;v.z=vz;
+          v.y-=3.2*dt;
+          m.position.addScaledVector(v,dt);
+          if(m.position.y<0.15)m.position.y=0.15;
+          var dirN=v.clone().normalize();
+          m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dirN);
+          var s=len*(1-t*0.55);
+          m.scale.set(1.15,s,1.15);
+          m.material.opacity=0.96*(1-t*t);
+        });})(line,lv,lLen,rand(2.2,3.6)*(li%2?1:-1)*0.6+2.4);
+    }
+    /* 橢圓毒液碎片跟著線條一起旋轉飛散（照附圖） */
+    var shardMat=new THREE.MeshBasicMaterial({color:0xea9aff,transparent:true,opacity:0.96,depthWrite:false});
+    for(var si=0;si<Math.round(16+18*lvl);si++){
+      var shard=new THREE.Mesh(new THREE.SphereGeometry(rand(0.09,0.16),12,10),shardMat.clone());
+      shard.scale.set(0.72,rand(2.5,3.8),0.42);
       shard.position.copy(pos);
-      var sa=rand(0,Math.PI*2),sv=new THREE.Vector3(Math.cos(sa)*rand(2.5,6)*(0.7+lvl),
-        rand(1.5,4.2),Math.sin(sa)*rand(2.5,6)*(0.7+lvl));
+      var sa=rand(0,Math.PI*2),sv=new THREE.Vector3(Math.cos(sa)*rand(3,6.5)*(0.7+lvl),
+        rand(1.5,4.6),Math.sin(sa)*rand(3,6.5)*(0.7+lvl));
       (function(m,v){
         addFx(m,rand(0.8,1.3),function(t,dt){
+          var cs=Math.cos(2.6*dt),sn=Math.sin(2.6*dt);
+          var vx=v.x*cs-v.z*sn,vz=v.x*sn+v.z*cs;v.x=vx;v.z=vz;
           v.y-=6*dt;m.position.addScaledVector(v,dt);
           if(m.position.y<0.18)m.position.y=0.18;
           m.rotation.x+=dt*7;m.rotation.z+=dt*5;
-          m.material.opacity=0.9*(1-t);
+          m.material.opacity=0.96*(1-t);
         });})(shard,sv);
     }
   }
@@ -5988,6 +6092,20 @@ function updateProjectiles(dt){
       burst(p.mesh.position.clone(),ppal.light,3,0.7,0.17,0.55,1.9,1.1); /* 焰尾上竄 */
       if(Math.random()<0.4)burst(p.mesh.position.clone(),ppal.ember,1,0.9,0.1,0.7,-2.5,0.6);
       if(Math.random()<0.3)smokeBurst(p.mesh.position.clone(),1,0.25,0.42,1.2);
+      if(p.kind==="dokuka"){
+        /* 毒火火焰拖尾：一團團粉紫火焰留在飛行軌跡上旋轉縮小熄滅 */
+        var tsp=flameSprite(p.r*rand(2.6,3.6),0.9,"dokuka");
+        tsp.position.copy(p.mesh.position);
+        tsp.position.x+=rand(-0.12,0.12);tsp.position.y+=rand(-0.1,0.16);tsp.position.z+=rand(-0.12,0.12);
+        (function(sprite,base){
+          addFx(sprite,0.5,function(t,dt2){
+            var s=base*(1-t*0.8);
+            sprite.scale.set(Math.max(0.02,s),Math.max(0.02,s*1.3),1);
+            sprite.position.y+=dt2*0.9; /* 火焰上竄 */
+            sprite.material.opacity=0.9*(1-t);
+            sprite.material.rotation+=dt2*7; /* 拖尾也旋轉 */
+          });})(tsp,tsp.userData.baseScale);
+      }
     }
     var pos=p.mesh.position,hit=false;
     for(var j=0;j<enemies.length;j++){
