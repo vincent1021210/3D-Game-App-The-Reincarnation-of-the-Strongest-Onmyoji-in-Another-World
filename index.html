@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#141a2e">
-<meta name="description" content="最強陰陽師的異世界轉生記 — 3D 陰陽術訓練場（第一／第三人稱可切換，第三人稱角色位置可設定中間／偏左／偏右）。「鬼火」符紙蓄力藍色火焰、「封印」五行陣法開位相之門沉沒怪物、「結界」八張符紙張開青藍立方體結界跟隨護身，開關式、開啟期間每秒消耗呪力。「毒火」不是火焰：集氣時只有紫色能量線條旋轉匯聚，釋放線條凝聚的毒能量球旋轉射出，命中以線條旋轉放射炸開，毒能量殘留並使怪物中毒。">
+<meta name="description" content="最強陰陽師的異世界轉生記 — 3D 陰陽術訓練場（第一／第三人稱可切換，第三人稱角色位置可設定中間／偏左／偏右）。「鬼火」符紙蓄力藍色火焰、「封印」護法・降魔位相轉封：藍色五行陣法切過怪物身體、藍色十字光符環繞，空中生成長方形位相之門先藍後純白，怪物沉入門中、「結界」八張符紙張開青藍立方體結界跟隨護身，開關式、開啟期間每秒消耗呪力。「毒火」不是火焰：集氣時只有紫色能量線條旋轉匯聚，釋放線條凝聚的毒能量球旋轉射出，命中以線條旋轉放射炸開，毒能量殘留並使怪物中毒。">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -78,7 +78,7 @@ button{font-family:inherit;cursor:pointer;touch-action:manipulation}
 #chargeBar{position:relative;width:min(240px,70vw);height:18px;border-radius:9px;overflow:hidden;padding:0}
 #chargeFill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#1c4fd8,#4fa8ff,#bfe8ff);transition:width .05s linear}
 #chargeBar.full #chargeFill{background:linear-gradient(90deg,#4fa8ff,#bfe8ff,#ffffff)}
-#chargeBar.seal #chargeFill{background:linear-gradient(90deg,#5e3aa8,#9a6aff,#e8d9ff)}
+#chargeBar.seal #chargeFill{background:linear-gradient(90deg,#1463c8,#35a7ff,#ffffff)}
 #chargeBar.dokuka #chargeFill{background:linear-gradient(90deg,#8a1fd8,#e040ff,#ffc0ff)}
 #chargeBar.dokuka.full #chargeFill{background:linear-gradient(90deg,#e040ff,#ffc0ff,#ffffff)}
 #chargeLabel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;letter-spacing:.25em;color:#eaf6ff;text-shadow:0 1px 4px #000}
@@ -219,7 +219,7 @@ button:disabled{opacity:.45;cursor:default}
     <h1>最強陰陽師的異世界轉生記</h1>
     <div class="sub">訓 練 場 ・ 重 新 修 行</div>
     <p>你是星河・蘭普洛格。魔力為零，呪力卻深不見底。<br>
-    技能已全部清除，之後一招一招重做。第一招「鬼火」：丟出符紙，藍色火焰自符紙拉出凝聚，按住蓄力最多 5 秒、放開施放。第二招「封印」：符紙飄在面前鎖定最近的敵人（正前方優先），五行陣法在怪物身體中央水平展開，位相之門橫躺腳下大開，怪物慢慢沉入異空間——配合梵文真言念完，封印完成。第三招「結界」：八張符紙飛到立方體的八個角，青藍結界展開罩住自己並跟隨移動，怪物進不來、攻擊被擋下。結界是開關式：再按一次施術鈕關閉，開啟期間每秒消耗 4 點呪力，呪力耗盡自動關閉。第四招「毒火」：它不是火焰。丟出符紙集氣，只有紫色能量線條從四周旋轉匯聚到符紙前方，線條逐漸凝聚成長尖刺放射、毒液碎片環繞的毒能量球；放開後毒能量球旋轉射出，命中以紫色線條旋轉放射炸開，落點毒能量線條盤旋殘留，怪物中毒持續扣血、冒紫色毒霧。</p>
+    技能已全部清除，之後一招一招重做。第一招「鬼火」：丟出符紙，藍色火焰自符紙拉出凝聚，按住蓄力最多 5 秒、放開施放。第二招「封印」：符紙飄在面前鎖定最近的敵人（正前方優先），唸「護法 降魔位相轉封」——藍色發光五行陣法水平橫躺切過怪物身體中央、陣法五個角各有一張符紙隨陣旋轉、周圍藍色十字光符漂浮，接著怪物下方空中生成一塊長方形位相之門平面，先變藍、再變成純白，怪物上半身慢慢沉入門中，咒語唸完封印完成、門消失。第三招「結界」：八張符紙飛到立方體的八個角，青藍結界展開罩住自己並跟隨移動，怪物進不來、攻擊被擋下。結界是開關式：再按一次施術鈕關閉，開啟期間每秒消耗 4 點呪力，呪力耗盡自動關閉。第四招「毒火」：它不是火焰。丟出符紙集氣，只有紫色能量線條從四周旋轉匯聚到符紙前方，線條逐漸凝聚成長尖刺放射、毒液碎片環繞的毒能量球；放開後毒能量球旋轉射出，命中以紫色線條旋轉放射炸開，落點毒能量線條盤旋殘留，怪物中毒持續扣血、冒紫色毒霧。</p>
     <div class="ctrlGrid">
       <span><b>WASD</b> 移動・<b>滑鼠</b> 視角（點擊畫面鎖定）</span>
       <span><b>左鍵 / F</b> 施術（鬼火・毒火按住蓄力・放開施放；封印按一下施放；結界按一下開、再按一下關）</span>
@@ -5000,9 +5000,9 @@ function SP(r){return{id:r[0],name:r[1],cat:r[2],phase:r[3],pron:r[4],fx:r[5],co
 var SPELLS=[
 SP(["onibi","鬼火之術","火系","火土","Ka do no sō — Onibi no jutsu","onibiCharge",0x4fa8ff,8,0.9,1,34,
   "丟出符紙，藍色火焰自符紙拉出凝聚。按住蓄力（最多 5 秒）放開施放，蓄力越久鬼火球越大、傷害與範圍越高，耗呪力也越多。鬼火撞上怪物或地面時火焰四散，落點一片藍火持續燃燒（未蓄力約 2 秒、滿蓄力約 7 秒），燒傷範圍內的怪物，燒完慢慢熄滅。"]),
-SP(["seal","封印之術","封印","位相","Om Ekam Sapta Viṃśatiḥ Aṣṭādaśa Ekamṭa Nava Dve Sakala Svāha","sealPhase",0x9a6aff,30,2.5,2,0,
-  "非五行陰陽術。符紙飄在面前，鎖定最近的敵人（視角正前方優先）；五行陣法在怪物身體中央水平展開，接著位相之門橫躺腳下大開，怪物上半身慢慢沉入異空間。配合梵文真言念完，封印完成——不是打死，是讓它從這個世界消失。",
-  "ओम् एकम् सप्त विंशतिः अष्टादश एकम्ट नव द्वे सकल स्वाह",
+SP(["seal","封印之術","封印","位相","Om Ekam Sapta Viṃśatiḥ Aṣṭādaśa Ekamṭa Nava Dve Sakala Svāha","sealPhase",0x35a7ff,30,2.5,2,0,
+  "非五行陰陽術。符紙飄在面前，鎖定最近的敵人（視角正前方優先），唸「護法 降魔位相轉封」：藍色發光五行陣法水平橫躺切過怪物身體中央、陣法五個角各有一張符紙隨陣旋轉、周圍藍色十字光符漂浮；接著怪物下方空中生成一塊長方形位相之門平面，先變藍、再變成純白，怪物上半身慢慢沉入門中。咒語唸完封印完成、門消失——不是打死，是讓它從這個世界消失。",
+  "護法　降魔位相轉封",
   "Om Ekam Sapta Viṃśatiḥ Aṣṭādaśa Ekamṭa Nava Dve Sakala Svāha",
   "非五行・位相封印","按一下施放・鎖定最近敵人（正前方優先）"]),
 SP(["barrier","結界之術","結界","結界","Kekkai no jutsu — Kyūkyū nyo ritsuryō","cubeBarrier",0x27e8e0,4,0,8,0,
@@ -6479,108 +6479,99 @@ function updateProjectiles(dt){
   }
 }
 /* ---------------- 封印：位相封印 ----------------
-   符紙飄在面前 → 鎖定最近敵人（正前方優先）→ 五行陣法水平橫躺在
-   怪物身體中央展開旋轉 → 位相之門橫躺腳下大開 → 怪物上半身慢慢
-   沉入門中 → 咒語念完封印完成。陣面與門面皆平行地面、法向量朝上。
+   照動畫截圖修正：符紙飄在面前 → 鎖定最近敵人（正前方優先）→
+   唸「護法 降魔位相轉封」，藍色發光五行陣法水平橫躺切過怪物身體
+   中央、周圍藍色十字光符漂浮 → 怪物下方空中生成長方形位相之門
+   平面，先變藍、再變成純白 → 怪物上半身慢慢沉入門平面 →
+   咒語唸完封印完成、門消失。陣面與門面皆平行地面、法向量朝上。
    整段節奏對齊封印咒語錄音長度（sealChantDur）。 */
 var sealCast=null;
 var ENEMY_NAMES={zombie:"殭屍",runner:"疾行者",brute:"巨怪",shaman:"咒術師",wraith:"幽影"};
 function segP(p,a,b){var t=clamp((p-a)/(b-a),0,1);return t*t*(3-2*t);}
-/* 五行陣法貼圖：金環＋五芒星＋五行色珠＋雲篆紋（魔法陣樣式） */
+/* 五行陣法貼圖：照動畫截圖——藍色發光魔法陣，亮青藍雙環＋五芒星＋
+   五角小圓陣＋雲篆紋，整體藍白光暈（陣面水平橫躺切過怪物身體）。 */
 var arrayTex=null;
 function makeArrayTexture(){
   var c=document.createElement("canvas");c.width=c.height=512;var x=c.getContext("2d");
   var cx=256,cy=256;
+  /* 底層藍色光暈 */
+  var bg=x.createRadialGradient(cx,cy,10,cx,cy,252);
+  bg.addColorStop(0,"rgba(120,200,255,.34)");bg.addColorStop(0.55,"rgba(40,140,255,.22)");
+  bg.addColorStop(0.85,"rgba(20,90,255,.10)");bg.addColorStop(1,"rgba(10,60,220,0)");
+  x.fillStyle=bg;x.fillRect(0,0,512,512);
+  x.shadowColor="rgba(60,170,255,.95)";x.shadowBlur=14;
   function ring(r,w,col){x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);
     x.lineWidth=w;x.strokeStyle=col;x.stroke();}
-  ring(244,5,"rgba(255,217,138,.95)");ring(228,2,"rgba(201,168,255,.9)");
-  ring(196,3,"rgba(255,217,138,.85)");ring(118,2.5,"rgba(201,168,255,.85)");
-  ring(52,2,"rgba(255,217,138,.9)");
+  ring(244,6,"rgba(140,220,255,.98)");ring(228,2.5,"rgba(220,245,255,.95)");
+  ring(196,3.5,"rgba(120,205,255,.95)");ring(118,2.5,"rgba(180,230,255,.9)");
+  ring(52,2.5,"rgba(220,245,255,.95)");
   /* 環上刻度與雲紋 */
-  x.strokeStyle="rgba(255,233,176,.8)";x.lineWidth=3;x.lineCap="round";
+  x.strokeStyle="rgba(200,238,255,.9)";x.lineWidth=3;x.lineCap="round";
   for(var i=0;i<60;i++){var a=i/60*Math.PI*2,r1=i%5===0?228:236;
     x.beginPath();x.moveTo(cx+Math.cos(a)*r1,cy+Math.sin(a)*r1);
     x.lineTo(cx+Math.cos(a)*244,cy+Math.sin(a)*244);x.stroke();}
-  x.strokeStyle="rgba(232,217,255,.75)";x.lineWidth=3.5;
+  x.strokeStyle="rgba(170,225,255,.85)";x.lineWidth=3.5;
   for(var j=0;j<10;j++){var a2=j/10*Math.PI*2+0.31;
     var px=cx+Math.cos(a2)*162,py=cy+Math.sin(a2)*162;
     x.beginPath();x.moveTo(px-16,py);
     x.bezierCurveTo(px-16,py-15,px+8,py-15,px+8,py-3);
     x.bezierCurveTo(px+8,py+8,px-7,py+8,px-7,py);x.stroke();}
-  /* 五芒星 */
+  /* 五芒星（藍白亮線） */
   var verts=[];
   for(var v=0;v<5;v++){var va=-Math.PI/2+v*2*Math.PI/5;
     verts.push([cx+Math.cos(va)*196,cy+Math.sin(va)*196]);}
-  x.beginPath();x.strokeStyle="rgba(255,240,200,.98)";x.lineWidth=5;
-  x.shadowColor="rgba(255,200,90,.9)";x.shadowBlur=12;
+  x.beginPath();x.strokeStyle="rgba(235,250,255,.99)";x.lineWidth=5;
+  x.shadowColor="rgba(80,190,255,1)";x.shadowBlur=16;
   for(var s2=0;s2<=5;s2++){var vv=verts[(s2*2)%5];
     if(s2===0)x.moveTo(vv[0],vv[1]);else x.lineTo(vv[0],vv[1]);}
-  x.stroke();x.shadowBlur=0;
-  /* 五行色珠：木青・火赤・土黃・金白・水藍 */
-  var elemCols=["#ff5a3a","#e8c85a","#4fa8ff","#4fd88a","#f4f0e0"];
-  verts.forEach(function(vv,vi){
-    var g=x.createRadialGradient(vv[0],vv[1],1,vv[0],vv[1],26);
-    g.addColorStop(0,"rgba(255,255,255,1)");
-    g.addColorStop(0.35,elemCols[vi]);g.addColorStop(1,"rgba(0,0,0,0)");
-    x.fillStyle=g;x.beginPath();x.arc(vv[0],vv[1],26,0,Math.PI*2);x.fill();
-    x.beginPath();x.arc(vv[0],vv[1],11,0,Math.PI*2);
-    x.fillStyle=elemCols[vi];x.fill();
-    x.lineWidth=2.5;x.strokeStyle="rgba(255,240,200,.95)";x.stroke();
+  x.stroke();
+  /* 五角小圓陣：藍色光珠＋內圈符紋（五行位） */
+  verts.forEach(function(vv){
+    var g=x.createRadialGradient(vv[0],vv[1],1,vv[0],vv[1],34);
+    g.addColorStop(0,"rgba(255,255,255,.95)");g.addColorStop(0.35,"rgba(90,190,255,.85)");
+    g.addColorStop(1,"rgba(20,90,255,0)");
+    x.fillStyle=g;x.beginPath();x.arc(vv[0],vv[1],34,0,Math.PI*2);x.fill();
+    x.beginPath();x.arc(vv[0],vv[1],24,0,Math.PI*2);
+    x.lineWidth=3;x.strokeStyle="rgba(220,245,255,.98)";x.stroke();
+    x.beginPath();x.arc(vv[0],vv[1],15,0,Math.PI*2);
+    x.lineWidth=2;x.strokeStyle="rgba(150,220,255,.9)";x.stroke();
+    x.beginPath();x.moveTo(vv[0]-8,vv[1]);x.lineTo(vv[0]+8,vv[1]);
+    x.moveTo(vv[0],vv[1]-8);x.lineTo(vv[0],vv[1]+8);
+    x.lineWidth=2.5;x.strokeStyle="rgba(240,252,255,.95)";x.stroke();
   });
   /* 中心光核 */
   var cg=x.createRadialGradient(cx,cy,1,cx,cy,52);
-  cg.addColorStop(0,"rgba(255,252,240,1)");cg.addColorStop(0.4,"rgba(201,168,255,.75)");
-  cg.addColorStop(1,"rgba(120,80,220,0)");
+  cg.addColorStop(0,"rgba(255,255,255,1)");cg.addColorStop(0.4,"rgba(150,220,255,.8)");
+  cg.addColorStop(1,"rgba(30,110,255,0)");
   x.fillStyle=cg;x.beginPath();x.arc(cx,cy,52,0,Math.PI*2);x.fill();
+  x.shadowBlur=0;
   return new THREE.CanvasTexture(c);
 }
-/* 位相異空間貼圖：紫色渦流與星塵 */
-var portalTex=null;
-function makePortalTexture(){
-  var c=document.createElement("canvas");c.width=c.height=256;var x=c.getContext("2d");
-  var g=x.createRadialGradient(128,128,4,128,128,128);
-  g.addColorStop(0,"rgba(246,238,255,1)");g.addColorStop(0.25,"rgba(186,150,255,.95)");
-  g.addColorStop(0.55,"rgba(96,58,190,.92)");g.addColorStop(0.82,"rgba(38,24,92,.9)");
-  g.addColorStop(1,"rgba(16,10,48,0)");
-  x.fillStyle=g;x.fillRect(0,0,256,256);
-  x.strokeStyle="rgba(232,217,255,.55)";x.lineCap="round";
-  for(var i=0;i<7;i++){x.lineWidth=2.5-i*0.2;x.beginPath();
-    var r0=18+i*15,a0=i*0.9;
-    for(var t=0;t<=20;t++){var aa=a0+t/20*2.4,rr=r0+t/20*26;
-      var px=128+Math.cos(aa)*rr,py=128+Math.sin(aa)*rr;
-      if(t===0)x.moveTo(px,py);else x.lineTo(px,py);}
-    x.stroke();}
-  x.fillStyle="rgba(255,255,255,.9)";
-  for(var s3=0;s3<70;s3++){var sa=rand(0,Math.PI*2),sr=rand(8,120);
-    x.beginPath();x.arc(128+Math.cos(sa)*sr,128+Math.sin(sa)*sr,rand(0.7,2),0,Math.PI*2);x.fill();}
+/* 藍色十字光符貼圖：照截圖，陣法周圍漂浮的亮藍十字形光符 */
+var crossTex=null;
+function makeCrossTexture(){
+  var c=document.createElement("canvas");c.width=c.height=128;var x=c.getContext("2d");
+  x.shadowColor="rgba(50,170,255,1)";x.shadowBlur=16;
+  x.fillStyle="rgba(110,205,255,.98)";
+  function cross(w){x.beginPath();
+    x.moveTo(64-w,18);x.lineTo(64+w,18);x.lineTo(64+w,64-w);x.lineTo(110,64-w);
+    x.lineTo(110,64+w);x.lineTo(64+w,64+w);x.lineTo(64+w,110);x.lineTo(64-w,110);
+    x.lineTo(64-w,64+w);x.lineTo(18,64+w);x.lineTo(18,64-w);x.lineTo(64-w,64-w);
+    x.closePath();x.fill();}
+  cross(13);cross(13);
+  x.shadowBlur=8;x.fillStyle="rgba(235,250,255,1)";cross(6);
   return new THREE.CanvasTexture(c);
 }
-/* 位相之門門板貼圖：深色木紋＋金邊＋紅五芒星＋雲篆 */
-var doorTex=null;
-function makeDoorTexture(){
-  var c=document.createElement("canvas");c.width=256;c.height=512;var x=c.getContext("2d");
-  x.fillStyle="#33222e";x.fillRect(0,0,256,512);
-  for(var i=0;i<4;i++){x.fillStyle=i%2?"#3a2734":"#2e1e2a";x.fillRect(i*64,0,64,512);
-    x.strokeStyle="rgba(0,0,0,.55)";x.lineWidth=3;
-    x.beginPath();x.moveTo(i*64,0);x.lineTo(i*64,512);x.stroke();
-    x.strokeStyle="rgba(212,175,105,.16)";x.lineWidth=1.5;
-    for(var w2=0;w2<5;w2++){x.beginPath();
-      x.moveTo(i*64+10+w2*11,0);x.bezierCurveTo(i*64+6+w2*11,170,i*64+16+w2*11,340,i*64+10+w2*11,512);x.stroke();}}
-  x.strokeStyle="rgba(212,175,105,.9)";x.lineWidth=6;x.strokeRect(12,12,232,488);
-  x.lineWidth=2;x.strokeRect(26,26,204,460);
-  x.strokeStyle="#c22e22";x.lineWidth=7;x.lineCap="round";
-  x.beginPath();x.arc(128,215,82,0,Math.PI*2);x.stroke();
-  x.beginPath();
-  for(var s4=0;s4<=5;s4++){var a=-Math.PI/2+s4*4*Math.PI/5;
-    var px=128+Math.cos(a)*74,py=215+Math.sin(a)*74;
-    if(s4===0)x.moveTo(px,py);else x.lineTo(px,py);}
-  x.stroke();
-  x.strokeStyle="rgba(243,234,216,.8)";x.lineWidth=4;
-  [[128,392,34],[86,448,24],[170,448,24]].forEach(function(cl){
-    x.beginPath();x.moveTo(cl[0]-cl[2],cl[1]);
-    x.bezierCurveTo(cl[0]-cl[2],cl[1]-cl[2]*0.9,cl[0]+cl[2]*0.4,cl[1]-cl[2]*0.9,cl[0]+cl[2]*0.4,cl[1]-cl[2]*0.2);
-    x.bezierCurveTo(cl[0]+cl[2]*0.4,cl[1]+cl[2]*0.5,cl[0]-cl[2]*0.3,cl[1]+cl[2]*0.5,cl[0]-cl[2]*0.3,cl[1]);
-    x.stroke();});
+/* 位相之門平面貼圖：長方形平面（近白底＋細橫紋＋邊框），
+   顏色由材質 tint 控制——先藍、再純白（照使用者說的順序）。 */
+var doorPlaneTex=null;
+function makeDoorPlaneTexture(){
+  var c=document.createElement("canvas");c.width=384;c.height=512;var x=c.getContext("2d");
+  x.fillStyle="#f4f8ff";x.fillRect(0,0,384,512);
+  x.strokeStyle="rgba(120,150,190,.28)";x.lineWidth=1.5;
+  for(var i=1;i<24;i++){x.beginPath();x.moveTo(14,i*512/24);x.lineTo(370,i*512/24);x.stroke();}
+  x.strokeStyle="rgba(70,110,170,.55)";x.lineWidth=5;x.strokeRect(8,8,368,496);
+  x.lineWidth=2;x.strokeRect(22,22,340,468);
   return new THREE.CanvasTexture(c);
 }
 /* 鎖定：視角正前方錐形內最近者優先，沒有才取全場最近 */
@@ -6598,56 +6589,36 @@ function pickSealTarget(){
   });
   return bestCone||bestAny;
 }
-/* 位相之門：橫躺在怪物腳下（門面朝上、與地面平行），雙扇門板
-   平躺著向兩側滑開大開，露出門內位相渦流，怪物沉入其中。 */
+/* 位相之門：照截圖——不是地面漩渦門，而是在怪物下方空中生成一塊
+   長方形平面門（橫躺、門面朝上，如榻榻米大小的平面），
+   顏色先變藍、再變成純白；怪物上半身慢慢沉入這塊門平面。 */
+var SEAL_DOOR_BLUE=new THREE.Color(0x1e9bff),SEAL_DOOR_WHITE=new THREE.Color(0xffffff);
 function buildSealDoor(e){
-  if(!portalTex)portalTex=makePortalTexture();
-  if(!doorTex)doorTex=makeDoorTexture();
-  var sc=e.scale,doorW=2.7*sc,doorL=3.5*sc;
+  if(!doorPlaneTex)doorPlaneTex=makeDoorPlaneTexture();
+  var sc=e.scale,doorW=3.1*sc,doorL=4.3*sc,doorY=0.55*sc;
   var g=new THREE.Group();
-  g.position.set(e.pos.x,0,e.pos.z);
-  /* 門的長軸對齊玩家方向（寬面橫向展開），但整扇門平躺地面 */
+  g.position.set(e.pos.x,doorY,e.pos.z);
+  /* 長軸對齊玩家方向，整塊平面橫躺在空中（法向量朝上） */
   g.rotation.y=Math.atan2(player.pos.x-e.pos.x,player.pos.z-e.pos.z);
-  var frameM=mat(0x6e2a24,0.8),goldM=mat(0xc9a24f,0.45,0.6);
-  /* 兩側門框橫樑（平躺）＋四角金珠 */
-  [-1,1].forEach(function(side){
-    var rail=new THREE.Mesh(new THREE.BoxGeometry(0.24*sc,0.16*sc,doorL+0.35*sc),frameM);
-    rail.position.set(side*(doorW/2+0.1*sc),0.08*sc,0);
-    rail.castShadow=true;g.add(rail);
-    [-1,1].forEach(function(end){
-      var cap=new THREE.Mesh(new THREE.SphereGeometry(0.17*sc,12,10),goldM);
-      cap.position.set(side*(doorW/2+0.1*sc),0.14*sc,end*(doorL/2+0.18*sc));g.add(cap);
-    });
-  });
-  /* 前後門檻（平躺） */
-  [-1,1].forEach(function(end){
-    var sill=new THREE.Mesh(new THREE.BoxGeometry(doorW+0.45*sc,0.18*sc,0.32*sc),frameM);
-    sill.position.set(0,0.09*sc,end*(doorL/2+0.16*sc));sill.castShadow=true;g.add(sill);
-    var trim=new THREE.Mesh(new THREE.BoxGeometry(doorW+0.1*sc,0.1*sc,0.16*sc),goldM);
-    trim.position.set(0,0.1*sc,end*(doorL/2-0.12*sc));g.add(trim);
-  });
-  /* 門內異空間光：水平面朝上，緩緩旋轉 */
-  var glowSpin=new THREE.Group();glowSpin.position.y=0.05*sc;g.add(glowSpin);
-  var glow=new THREE.Mesh(new THREE.PlaneGeometry(doorW,doorL),
-    new THREE.MeshBasicMaterial({map:portalTex,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
-  glow.rotation.x=-Math.PI/2;glowSpin.add(glow);
-  /* 雙扇門板平躺在門框內，施術時向兩側滑開（全程保持水平） */
-  var sideM=mat(0x2e1e2a,0.9);
-  var faceM=new THREE.MeshStandardMaterial({map:doorTex,roughness:0.85,
-    emissive:0x4a3550,emissiveIntensity:0.35,emissiveMap:doorTex});
-  function panel(side){
-    var holder=new THREE.Group();holder.position.set(side*doorW/2,0.1*sc,0);
-    var mesh=new THREE.Mesh(new THREE.BoxGeometry(doorW/2,0.09*sc,doorL-0.1*sc),
-      [sideM,sideM,faceM,faceM,sideM,sideM]);
-    mesh.position.set(-side*doorW/4,0,0);mesh.castShadow=true;holder.add(mesh);
-    var paper=talismanMesh(0.56*sc);
-    paper.rotation.x=-Math.PI/2;
-    paper.position.set(-side*doorW/4,0.07*sc,0.55*sc);holder.add(paper);
-    g.add(holder);return holder;
-  }
-  var panelL=panel(-1),panelR=panel(1);
-  var light=new THREE.PointLight(0x9a6aff,0,15);light.position.set(0,0.9*sc,0);g.add(light);
-  return{group:g,panelL:panelL,panelR:panelR,glow:glow,glowSpin:glowSpin,light:light,doorW:doorW};
+  var planeMat=new THREE.MeshBasicMaterial({map:doorPlaneTex,color:SEAL_DOOR_BLUE.clone(),
+    transparent:true,opacity:0,side:THREE.DoubleSide});
+  var plane=new THREE.Mesh(new THREE.PlaneGeometry(doorW,doorL),planeMat);
+  plane.rotation.x=-Math.PI/2;g.add(plane);
+  /* 發光邊框：平面四邊亮線，藍→白跟著平面變色 */
+  var edgeMat=new THREE.LineBasicMaterial({color:0x7fd4ff,transparent:true,opacity:0});
+  var hw=doorW/2,hl=doorL/2;
+  var edgeGeo=new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-hw,0.012,-hl),new THREE.Vector3(hw,0.012,-hl),
+    new THREE.Vector3(hw,0.012,hl),new THREE.Vector3(-hw,0.012,hl)]);
+  var edge=new THREE.LineLoop(edgeGeo,edgeMat);g.add(edge);
+  /* 平面下方的藍色光暈（讓它看起來浮在空中發光） */
+  var halo=new THREE.Mesh(new THREE.PlaneGeometry(doorW*1.35,doorL*1.35),
+    new THREE.MeshBasicMaterial({map:dotTex,color:0x2f9bff,transparent:true,opacity:0,
+      depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
+  halo.rotation.x=-Math.PI/2;halo.position.y=-0.06*sc;g.add(halo);
+  var light=new THREE.PointLight(0x2f9bff,0,16);light.position.set(0,0.8*sc,0);g.add(light);
+  return{group:g,plane:plane,planeMat:planeMat,edgeMat:edgeMat,halo:halo,light:light,
+    doorW:doorW,doorL:doorL,doorY:doorY};
 }
 function startSealCast(){
   if(!started||paused||menuOpen||dead||charging||sealCast)return false;
@@ -6666,19 +6637,19 @@ function startSealCast(){
   castAnim=1;handBob=0;
   target.sealing=true;target.vel.set(0,0,0);target.attackCd=99;
   if(!arrayTex)arrayTex=makeArrayTexture();
-  if(!portalTex)portalTex=makePortalTexture();
+  if(!crossTex)crossTex=makeCrossTexture();
   var group=new THREE.Group();scene.add(group);
   /* 飄在面前的小符紙＋光暈＋金環 */
   var paper=talismanMesh(0.23);group.add(paper); /* 與手持／鬼火同一張人形符紙 */
-  var paperGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:0x9a6aff,
+  var paperGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:0x35a7ff,
     transparent:true,opacity:0.55,depthWrite:false,blending:THREE.AdditiveBlending}));
   paperGlow.scale.set(0.85,0.85,1);group.add(paperGlow);
   var paperRing=new THREE.Mesh(new THREE.TorusGeometry(0.24,0.012,8,40),
-    new THREE.MeshBasicMaterial({color:0xffd98a,transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending}));
+    new THREE.MeshBasicMaterial({color:0x7fd4ff,transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending}));
   group.add(paperRing);
   /* 鎖定標示：頭頂旋轉陣環 */
   var marker=new THREE.Mesh(new THREE.PlaneGeometry(1,1),
-    new THREE.MeshBasicMaterial({map:arrayTex,color:0xffb59d,transparent:true,opacity:0.95,
+    new THREE.MeshBasicMaterial({map:arrayTex,color:0x9fdcff,transparent:true,opacity:0.95,
       depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide}));
   marker.rotation.order="YXZ";marker.rotation.x=-Math.PI/2;
   group.add(marker);
@@ -6691,27 +6662,45 @@ function startSealCast(){
     m.userData.baseOpacity=opacity;group.add(m);return m;
   }
   var array=arrayLayer(0.95),array2=arrayLayer(0.6);
-  var arrayLight=new THREE.PointLight(0x9a6aff,0,13);group.add(arrayLight);
+  var arrayLight=new THREE.PointLight(0x2f9bff,0,13);group.add(arrayLight);
   /* 符紙到陣法的光絲 */
   var beamGeo=new THREE.BufferGeometry();
   beamGeo.setAttribute("position",new THREE.Float32BufferAttribute([0,0,0,0,0,0],3));
-  var beam=new THREE.Line(beamGeo,new THREE.LineBasicMaterial({color:0xc9a8ff,
+  var beam=new THREE.Line(beamGeo,new THREE.LineBasicMaterial({color:0x7fd4ff,
     transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));
   beam.frustumCulled=false;group.add(beam);
-  /* 位相之門＋腳下沉沒渦流 */
+  /* 位相之門：怪物下方空中生成的長方形平面（先藍、再純白） */
   var door=buildSealDoor(target);group.add(door.group);
-  var portalGroup=new THREE.Group();
-  portalGroup.position.set(target.pos.x,0.06,target.pos.z);group.add(portalGroup);
-  var portal=new THREE.Mesh(new THREE.CircleGeometry(0.5,44),
-    new THREE.MeshBasicMaterial({map:portalTex,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
-  portal.rotation.x=-Math.PI/2;portalGroup.add(portal);
-  var portalRing=new THREE.Mesh(new THREE.TorusGeometry(0.5,0.02,8,48),
-    new THREE.MeshBasicMaterial({color:0xc9a8ff,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
-  portalRing.rotation.x=Math.PI/2;portalRing.position.y=0.02;portalGroup.add(portalRing);
-  sealCast={spell:spell,target:target,t:0,dur:dur,cues:{},group:group,
+  /* 門出現瞬間的藍色光爆：小門炸出藍光，光暈擴散照亮周圍 */
+  var doorFlash=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:0x4db8ff,
+    transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+  doorFlash.position.set(target.pos.x,door.doorY,target.pos.z);group.add(doorFlash);
+  var doorFlashCore=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:0xeaf7ff,
+    transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+  doorFlashCore.position.copy(doorFlash.position);group.add(doorFlashCore);
+  /* 藍色十字光符：陣法周圍漂浮（照截圖一），緩緩繞怪物旋轉 */
+  var crosses=[];
+  for(var ci=0;ci<7;ci++){
+    var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:crossTex,transparent:true,
+      opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+    var csz=(0.42+0.16*((ci*37)%3))*target.scale;
+    sp.scale.set(csz,csz,1);group.add(sp);
+    crosses.push({sp:sp,ang:ci/7*Math.PI*2,rad:(1.45+0.35*((ci*53)%3))*target.scale,
+      h:(0.55+0.5*((ci*29)%4)/3)*target.scale,ph:ci*1.37});
+  }
+  /* 五行魔法陣五個角各一張符紙（同一張參考圖），跟著陣法一起旋轉 */
+  var arrayPapers=[];
+  for(var pi=0;pi<5;pi++){
+    var ap=talismanMesh(0.55*target.scale);group.add(ap);
+    var apGlow=new THREE.Sprite(new THREE.SpriteMaterial({map:dotTex,color:0x35a7ff,
+      transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+    apGlow.scale.set(0.9*target.scale,0.9*target.scale,1);group.add(apGlow);
+    arrayPapers.push({paper:ap,glow:apGlow,va:-Math.PI/2+pi*2*Math.PI/5,ph:pi*1.13});
+  }
+  sealCast={spell:spell,target:target,t:0,dur:dur,cues:{},group:group,arrayPapers:arrayPapers,
     paper:paper,paperGlow:paperGlow,paperRing:paperRing,marker:marker,
     array:array,array2:array2,arrayLight:arrayLight,beam:beam,beamGeo:beamGeo,
-    door:door,portalGroup:portalGroup,portal:portal,portalRing:portalRing};
+    door:door,doorFlash:doorFlash,doorFlashCore:doorFlashCore,crosses:crosses};
   /* 詠唱進度條（紫）＋咒語字幕對齊錄音長度 */
   var bar=$("chargeBar");bar.classList.remove("hidden");bar.classList.add("seal");
   $("chargeFill").style.width="0%";$("chargeLabel").textContent="封印・鎖定";
@@ -6743,11 +6732,11 @@ function cancelSealCast(refund){
 }
 function finishSeal(){
   var s=sealCast,e=s.target;
-  var feet=new THREE.Vector3(e.pos.x,0.5,e.pos.z);
-  burst(feet,0x9a6aff,44,4.2,0.24,1.1,-1,2.8);
-  burst(feet,0xffd98a,26,3.2,0.18,0.9,0.4,2.2);
-  shockRing(feet,0xc9a8ff,4.2*e.scale,0.85);
-  petals(new THREE.Vector3(e.pos.x,1.4,e.pos.z),12,0xc9a8ff);
+  var feet=new THREE.Vector3(e.pos.x,0.55*e.scale,e.pos.z);
+  burst(feet,0x35a7ff,44,4.2,0.24,1.1,-1,2.8);
+  burst(feet,0xffffff,26,3.2,0.18,0.9,0.4,2.2);
+  shockRing(feet,0x7fd4ff,4.2*e.scale,0.85);
+  petals(new THREE.Vector3(e.pos.x,1.4,e.pos.z),12,0x9fdcff);
   tone(2093,1.6,0.028,"sine");tone(2637,1.8,0.02,"sine");tone(1568,2,0.016,"sine");
   e.dead=true;e.sealing=false;scene.remove(e.mesh);
   kills++;seals++;
@@ -6801,45 +6790,81 @@ function updateSeal(dt){
     layer.rotation.y=elapsed*(i?-1.35:0.85);
     layer.material.opacity=layer.userData.baseOpacity*aIn*(1-aOut);
   });
+  /* 五角符紙：釘在五芒星五個頂點上，隨陣法同速旋轉、微微浮動 */
+  var paperR=0.3828*aScale,paperS=Math.max(0.01,aIn*(1-aOut));
+  s.arrayPapers.forEach(function(ap){
+    var pa=ap.va-elapsed*0.85;
+    ap.paper.position.set(e.pos.x+Math.cos(pa)*paperR,
+      centerY+0.06*sc+Math.sin(elapsed*2.6+ap.ph)*0.045*sc,
+      e.pos.z+Math.sin(pa)*paperR);
+    ap.paper.rotation.set(0,Math.PI/2-pa,Math.sin(elapsed*2.1+ap.ph)*0.08);
+    ap.paper.scale.setScalar(paperS);
+    ap.glow.position.copy(ap.paper.position);
+    ap.glow.material.opacity=0.55*aIn*(1-aOut);
+  });
   s.arrayLight.position.set(e.pos.x,centerY,e.pos.z);
   s.arrayLight.intensity=1.9*aIn*(1-aOut);
   if(p>=0.10&&!s.cues.array){s.cues.array=true;
     tone(1175,1.8,0.02,"sine");tone(1760,1.6,0.013,"sine");
-    burst(new THREE.Vector3(e.pos.x,centerY,e.pos.z),0xffd98a,30,2.8,0.17,0.9,0.2,1);}
+    burst(new THREE.Vector3(e.pos.x,centerY,e.pos.z),0x7fd4ff,30,2.8,0.17,0.9,0.2,1);}
   if(p>=0.42&&!s.cues.arrayDone){s.cues.arrayDone=true;
-    burst(new THREE.Vector3(e.pos.x,centerY,e.pos.z),0xc9a8ff,36,3.6,0.2,1,-0.5,1.4);
-    shockRing(new THREE.Vector3(e.pos.x,0.1,e.pos.z),0xffd98a,3.4*sc,0.8);}
+    burst(new THREE.Vector3(e.pos.x,centerY,e.pos.z),0x35a7ff,36,3.6,0.2,1,-0.5,1.4);
+    shockRing(new THREE.Vector3(e.pos.x,centerY,e.pos.z),0x7fd4ff,3.4*sc,0.8);}
   if(aIn>0&&aOut<1&&Math.random()<dt*16)
     burst(new THREE.Vector3(e.pos.x+rand(-0.7,0.7)*sc,centerY+rand(-0.7,0.7)*sc,e.pos.z+rand(-0.7,0.7)*sc),
-      0xc9a8ff,2,0.7,0.13,0.8,1.2,0.8);
+      0x7fd4ff,2,0.7,0.13,0.8,1.2,0.8);
   /* 光絲：符紙 → 陣法 */
   var bp=s.beamGeo.getAttribute("position");
   bp.array[0]=paperPos.x;bp.array[1]=paperPos.y;bp.array[2]=paperPos.z;
   bp.array[3]=e.pos.x;bp.array[4]=centerY;bp.array[5]=e.pos.z;
   bp.needsUpdate=true;
   s.beam.material.opacity=(0.1+0.3*aIn)*(1-aOut)*(1-outro);
-  /* --- 位相之門：橫躺腳下展開，雙扇平躺向兩側滑開大開，結尾闔上 --- */
-  var dIn=segP(p,0.42,0.56),open=segP(p,0.50,0.68),close=segP(p,0.90,1);
-  var openAmt=open*(1-close);
-  var dScale=0.55+0.45*dIn;
+  /* --- 藍色十字光符：陣法周圍漂浮、緩緩繞行 --- */
+  s.crosses.forEach(function(cr){
+    var ca=cr.ang+elapsed*0.55;
+    cr.sp.position.set(e.pos.x+Math.cos(ca)*cr.rad,
+      centerY-0.55*sc+cr.h+Math.sin(elapsed*2.2+cr.ph)*0.09*sc,
+      e.pos.z+Math.sin(ca)*cr.rad);
+    cr.sp.material.opacity=0.95*aIn*(1-aOut);
+    cr.sp.material.rotation=Math.sin(elapsed*1.6+cr.ph)*0.35;
+  });
+  /* --- 位相之門：空中生成長方形平面，先藍、再變成純白，結尾消失 ---
+     一開始小小一塊出現、瞬間炸出藍色光芒（光爆光暈擴散、照亮周圍），
+     再長大成完整長方形平面（藍）→ 轉純白 p .68–.85 →
+     純白承接沉沒 → p .92–1 淡出消失。 */
+  var dRaw=clamp((p-0.42)/0.16,0,1),toWhite=segP(p,0.68,0.85),dOut=segP(p,0.92,1);
+  var dIn=segP(p,0.42,0.58);
+  /* 長大曲線：先快後慢、微微過衝再定住，像能量平面張開 */
+  var c1=1.15,dEase=dRaw<=0?0:1+(c1+1)*Math.pow(dRaw-1,3)+c1*Math.pow(dRaw-1,2);
+  var dScale=Math.max(0.02,0.05+0.95*dEase);
   s.door.group.scale.set(dScale,1,dScale);
-  s.door.group.position.y=-0.22*sc*(1-dIn);
-  s.door.panelL.position.x=-(s.door.doorW/2)*(1+0.96*openAmt);
-  s.door.panelR.position.x=(s.door.doorW/2)*(1+0.96*openAmt);
-  s.door.panelL.position.y=s.door.panelR.position.y=(0.1-0.065*openAmt)*sc;
-  s.door.glow.material.opacity=(0.2+0.8*openAmt)*dIn;
-  s.door.glowSpin.rotation.y=elapsed*0.35;
-  s.door.light.intensity=2.4*openAmt*dIn;
-  if(p>=0.50&&!s.cues.door){s.cues.door=true;
+  s.door.group.position.y=s.door.doorY-0.2*sc*(1-dIn); /* 自下方浮升生成 */
+  s.door.planeMat.color.copy(SEAL_DOOR_BLUE).lerp(SEAL_DOOR_WHITE,toWhite);
+  s.door.planeMat.opacity=0.96*(p>=0.42?1:0)*(1-dOut);
+  s.door.edgeMat.color.setHex(0x7fd4ff).lerp(SEAL_DOOR_WHITE,toWhite);
+  s.door.edgeMat.opacity=(p>=0.42?1:0)*(1-dOut);
+  s.door.halo.material.opacity=(0.85-0.35*dIn)*dIn*(1-toWhite*0.75)*(1-dOut);
+  /* 藍色光爆：出現瞬間最亮，光暈擴散後衰減；門光照亮怪物與地面 */
+  var flashP=segP(p,0.42,0.62),flashOn=p>=0.42?1:0;
+  var flashScale=(0.6+8.5*flashP)*sc;
+  s.doorFlash.scale.set(flashScale,flashScale*0.72,1);
+  s.doorFlash.material.opacity=0.95*flashOn*Math.pow(1-flashP,1.4);
+  var coreScale=(0.35+3.2*flashP)*sc;
+  s.doorFlashCore.scale.set(coreScale,coreScale*0.72,1);
+  s.doorFlashCore.material.opacity=flashOn*Math.pow(1-flashP,1.8);
+  s.door.light.color.copy(SEAL_DOOR_BLUE).lerp(SEAL_DOOR_WHITE,toWhite);
+  s.door.light.intensity=(2.6+9*Math.pow(1-flashP,2)*flashOn)*dIn*(1-dOut);
+  s.door.light.distance=16+14*(1-flashP)*flashOn;
+  if(p>=0.42&&!s.cues.door){s.cues.door=true;
     tone(98,2.6,0.03,"sine",65);tone(147,2.4,0.018,"sine",98);
-    noiseBurst(1.6,0.016,320,"lowpass",90);}
-  /* --- 腳下位相渦流 --- */
-  var pIn=segP(p,0.48,0.64),pOut=segP(p,0.90,1);
-  var portalScale=Math.max(0.01,2.55*sc*pIn*(1-0.92*pOut));
-  s.portalGroup.scale.set(portalScale,1,portalScale);
-  s.portalGroup.rotation.y=elapsed*1.25;
-  s.portal.material.opacity=0.95*pIn*(1-pOut);
-  s.portalRing.material.opacity=0.9*pIn*(1-pOut);
+    tone(2093,1.2,0.02,"sine");noiseBurst(1.6,0.02,900,"bandpass",240);
+    var doorPos=new THREE.Vector3(e.pos.x,s.door.doorY,e.pos.z);
+    burst(doorPos,0x35a7ff,64,5.2,0.2,1.1,0.8,2.2);
+    burst(doorPos,0xbfe9ff,36,3.4,0.16,0.9,0.4,1.6);
+    shockRing(doorPos,0x4db8ff,5.2*sc,0.9);
+    shockRing(doorPos,0xbfe9ff,3.4*sc,0.7);}
+  if(p>=0.68&&!s.cues.doorWhite){s.cues.doorWhite=true;
+    tone(1568,1.8,0.016,"sine");tone(2093,1.6,0.012,"sine");}
   /* --- 怪物定住掙扎，接著上半身慢慢沉下去 --- */
   var parts=e.mesh.userData.parts;
   var struggle=p<0.62?Math.sin(elapsed*13)*0.09:0;
@@ -6850,16 +6875,16 @@ function updateSeal(dt){
   var sink=segP(p,0.62,0.92);
   e.pos.y=-2.7*sc*Math.pow(sink,1.35);
   e.mesh.lookAt(player.pos.x,e.pos.y,player.pos.z);
-  e.mesh.rotateX(sink*0.55); /* 上半身先沉：身體前傾沒入渦流 */
+  e.mesh.rotateX(sink*0.55); /* 上半身先沉：身體前傾沒入門平面 */
   if(p>=0.62&&!s.cues.sink){s.cues.sink=true;
     tone(196,2.8,0.02,"sine",98);noiseBurst(2.2,0.012,240,"lowpass",70);}
   if(sink>0&&sink<1&&Math.random()<dt*22)
-    burst(new THREE.Vector3(e.pos.x+rand(-0.8,0.8)*sc,0.25,e.pos.z+rand(-0.8,0.8)*sc),
-      0x9a6aff,2,1.1,0.15,0.9,1.6,1.6);
+    burst(new THREE.Vector3(e.pos.x+rand(-0.9,0.9)*sc,s.door.doorY+0.08,e.pos.z+rand(-0.9,0.9)*sc),
+      toWhite>0.5?0xffffff:0x35a7ff,2,1.1,0.15,0.9,1.6,1.6);
   /* --- 詠唱進度 --- */
   $("chargeFill").style.width=(p*100)+"%";
   $("chargeLabel").textContent=p<0.10?"封印・鎖定":p<0.42?"五行陣法展開":
-    p<0.62?"位相之門大開":p<0.92?"沉入位相":"封印完了";
+    p<0.62?"位相之門生成":p<0.68?"沉入位相之門":p<0.92?"位相之門・純白":"封印完了";
   if(p>=1)finishSeal();
 }
 /* ---------------- 結界：立方體結界 ----------------
@@ -7830,6 +7855,7 @@ updateHud();
 checkOrientation();
 animate();
 </script>
+<!--PWA_SW-->
 <!--PWA_SW-->
 <script>
 if ("serviceWorker" in navigator) {
